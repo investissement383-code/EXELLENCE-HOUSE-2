@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXCELLENCE HOUSE — Parakou, Bénin</title>
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #070c17;
+      --surface: #0e172a;
+      --surface-2: #16223b;
+      --blue: #2563eb;
+      --blue-bright: #60a5fa;
+      --gold: #d4af37;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --ok: #38b778;
+      --err: #e05252;
+      --glow: 0 0 16px rgba(96, 165, 250, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px 14px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 16px; background: var(--surface); border: 2px solid var(--blue-bright);
+      box-shadow: var(--glow); border-radius: 14px; position: sticky; top: 8px; z-index: 20;
+    }
+    .brand { font-size: 18px; font-weight: 900; letter-spacing: 0.06em; color: var(--blue-bright); cursor: pointer; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .btn, input, select, textarea {
+      border: 2px solid var(--blue-bright); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 10px 12px; font-size: 14px;
+    }
+    .btn {
+      cursor: pointer; font-weight: 700; text-decoration: none; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px; box-shadow: 0 0 10px rgba(96,165,250,0.22);
+    }
+    .btn.active, .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #93c5fd; color: #fff;
+    }
+    .panel {
+      background: var(--surface); border: 2px solid var(--blue-bright); box-shadow: var(--glow);
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface-2); border: 2px solid var(--blue-bright); box-shadow: 0 0 12px rgba(96,165,250,0.24);
+      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card img { width: 100%; height: 230px; object-fit: cover; border-radius: 10px; border: 2px solid var(--blue-bright); background: var(--surface); }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 13px; color: var(--muted); }
+    .pw-row { display: flex; gap: 8px; }
+    .pw-row input { flex: 1; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .notice { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--blue-bright); background: var(--surface-2); font-size: 13px; }
+    .notice.ok { border-color: var(--ok); color: #a7f3d0; }
+    .notice.err { border-color: var(--err); color: #fecaca; }
+    .modal {
+      position: fixed; inset: 0; background: rgba(2, 6, 15, 0.85); display: flex;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-box { max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div id="brandTrigger" class="brand">EXCELLENCE HOUSE</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" id="installAppBtn" class="btn btn-primary hidden">Télécharger l'application</button>
+        <span id="authBadge" class="muted">Invité</span>
+      </div>
+    </header>
+
+    <nav>
+      <button type="button" class="btn active" data-tab="home">Accueil</button>
+      <button type="button" class="btn" data-tab="services">Services &amp; Abonnements</button>
+      <button type="button" class="btn" data-tab="members">Membres</button>
+      <button type="button" class="btn" data-tab="profile">Mon Profil</button>
+      <button type="button" class="btn" data-tab="auth">Connexion / Inscription</button>
+      <button type="button" class="btn" data-tab="legal">CGU &amp; Confidentialité</button>
+    </nav>
+
+    <!-- ACCUEIL -->
+    <section id="tab-home">
+      <div class="panel">
+        <h1 style="margin:0 0 8px; color:var(--blue-bright);">EXCELLENCE HOUSE — Parakou, Bénin</h1>
+        <p class="muted" style="margin:0 0 12px;">
+          Découvrez les profils vérifiés et leurs photos complètes, nos services exclusifs et l'installation directe sur votre téléphone.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" data-tab="auth">S'inscrire / Se connecter</button>
+          <button type="button" class="btn" data-tab="services">Réserver un service</button>
+          <button type="button" class="btn" id="homeInstallHint">Installer sur Android / iPhone</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 12px; color:var(--blue-bright);">Profils Filles &amp; Escortes (Photo complète)</h2>
+        <div id="homeGirlsGrid" class="grid"></div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 12px; color:var(--blue-bright);">Nos Services</h2>
+        <div id="homeServicesGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES & ABONNEMENTS -->
+    <section id="tab-services" class="hidden">
+      <div class="panel">
+        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Réservation de Services (Date &amp; Heure → WhatsApp Admin)</h2>
+        <form id="bookingForm">
+          <div class="field">
+            <label>Service</label>
+            <select id="bookingService" required>
+              <option value="Appartement meublé">Appartement meublé</option>
+              <option value="Table de boissons">Table de boissons</option>
+              <option value="Massage">Massage</option>
+              <option value="Escorte Girl">Escorte Girl</option>
+              <option value="Escorte Homme">Escorte Homme</option>
+              <option value="Bizzi Girl">Bizzi Girl</option>
+            </select>
+          </div>
+          <div class="field"><label>Date</label><input id="bookingDate" type="date" required /></div>
+          <div class="field"><label>Heure</label><input id="bookingTime" type="time" required /></div>
+          <div class="field"><label>Précisions (optionnel)</label><textarea id="bookingNotes" rows="2"></textarea></div>
+          <button type="submit" class="btn btn-primary">Réserver &amp; envoyer sur WhatsApp Admin</button>
+          <div id="bookingStatus" class="notice hidden"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Abonnements (Paiement MoMo Admin : 01 66 43 45 49)</h2>
+        <form id="subForm">
+          <div class="field">
+            <label>Formule d'abonnement</label>
+            <select id="subPlan" required>
+              <option value="hebdomadaire">Hebdomadaire — 5 000 FCFA</option>
+              <option value="quinzaine">Quinzaine — 9 000 FCFA</option>
+              <option value="mensuel">Mensuel — 15 000 FCFA</option>
+              <option value="annuel">Annuel — 120 000 FCFA</option>
+            </select>
+          </div>
+          <div class="field"><label>Numéro MoMo utilisé pour le paiement</label><input id="subMomo" type="tel" required placeholder="01XXXXXXXX" /></div>
+          <div class="field"><label>Référence de transaction MoMo</label><input id="subRef" type="text" required placeholder="TX-..." /></div>
+          <button type="submit" class="btn btn-primary">Enregistrer la demande d'abonnement</button>
+          <div id="subStatus" class="notice hidden"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MEMBRES -->
+    <section id="tab-members" class="hidden">
+      <div class="panel">
+        <h2 style="margin:0 0 12px; color:var(--blue-bright);">Tous les Membres Inscrits</h2>
+        <p class="muted">Le numéro WhatsApp est masqué pour les clients et visible uniquement par l'administrateur.</p>
+        <div id="membersGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- PROFIL -->
+    <section id="tab-profile" class="hidden">
+      <div id="myProfileBox" class="panel">
+        <h2 style="margin:0 0 12px; color:var(--blue-bright);">Mon Profil</h2>
+        <div id="myProfileContent" class="muted">Connectez-vous pour consulter votre profil.</div>
+      </div>
+    </section>
+
+    <!-- AUTH + OTP -->
+    <section id="tab-auth" class="hidden">
+      <div class="panel" style="max-width:560px; margin:0 auto;">
+        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+          <button type="button" id="showLoginBtn" class="btn btn-primary">Connexion</button>
+          <button type="button" id="showSignupBtn" class="btn">Inscription</button>
+          <button type="button" id="showResetBtn" class="btn">Mot de passe oublié (OTP)</button>
+        </div>
+
+        <form id="loginForm">
+          <div class="field"><label>E-mail</label><input id="loginEmail" type="email" required /></div>
+          <div class="field">
+            <label>Mot de passe</label>
+            <div class="pw-row">
+              <input id="loginPassword" type="password" required />
+              <button type="button" class="btn" data-toggle-pw="loginPassword">Voir</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Se connecter</button>
+          <button type="button" id="logoutBtn" class="btn hidden" style="width:100%; margin-top:8px;">Se déconnecter</button>
+          <div id="loginStatus" class="notice hidden"></div>
+        </form>
+
+        <form id="signupForm" class="hidden">
+          <div class="field"><label>Pseudo</label><input id="signupPseudo" type="text" required /></div>
+          <div class="field"><label>E-mail</label><input id="signupEmail" type="email" required /></div>
+          <div class="field"><label>Date de naissance (18+)</label><input id="signupBirth" type="date" required /></div>
+          <div class="field"><label>Ville (Bénin)</label><select id="signupCity" required></select></div>
+          <div class="field"><label>Numéro WhatsApp (privé)</label><input id="signupWhatsapp" type="tel" required placeholder="01XXXXXXXX" /></div>
+          <div class="field">
+            <label>Rôle</label>
+            <select id="signupRole">
+              <option value="client">Client</option>
+              <option value="escorte_fille">Escorte Girl</option>
+              <option value="bizzi_girl">Bizzi Girl</option>
+              <option value="escorte_homme">Escorte Homme</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Mot de passe (min. 8 caractères, lettres + chiffres)</label>
+            <div class="pw-row">
+              <input id="signupPassword" type="password" required minlength="8" />
+              <button type="button" class="btn" data-toggle-pw="signupPassword">Voir</button>
+            </div>
+          </div>
+          <div class="field"><label>Photo de profil (obligatoire)</label><input id="signupAvatar" type="file" accept="image/*" required /></div>
+          <div class="field"><label>Photo complète (obligatoire pour Escorte &amp; Bizzi Girl)</label><input id="signupFullPhoto" type="file" accept="image/*" /></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Créer mon compte</button>
+          <div id="signupStatus" class="notice hidden"></div>
+        </form>
+
+        <form id="resetForm" class="hidden">
+          <div class="field"><label>E-mail du compte</label><input id="resetEmail" type="email" required /></div>
+          <button type="button" id="sendOtpBtn" class="btn" style="width:100%; margin-bottom:12px;">Envoyer le code OTP par e-mail</button>
+          <div class="field"><label>Code OTP à 6 chiffres</label><input id="resetOtp" type="text" maxlength="6" pattern="\d{6}" placeholder="123456" /></div>
+          <div class="field">
+            <label>Nouveau mot de passe (min. 8 caractères, lettres + chiffres)</label>
+            <div class="pw-row">
+              <input id="resetNewPassword" type="password" minlength="8" />
+              <button type="button" class="btn" data-toggle-pw="resetNewPassword">Voir</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Valider le code et changer le mot de passe</button>
+          <div id="resetStatus" class="notice hidden"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CGU & CONFIDENTIALITÉ -->
+    <section id="tab-legal" class="hidden">
+      <div class="panel">
+        <h2 style="color:var(--blue-bright);">Conditions Générales d'Utilisation (CGU)</h2>
+        <p class="muted">
+          1. Accès réservé aux personnes majeures (18 ans révolus). Toute fausse déclaration entraîne la suspension immédiate du compte.<br />
+          2. EXCELLENCE HOUSE agit comme plateforme de mise en relation et de réservation (appartements meublés, tables de boissons, massages, accompagnement).<br />
+          3. Les réservations sont transmises à l'administration via WhatsApp et les abonnements sont vérifiés sur justificatif MoMo.<br />
+          4. Tout comportement abusif, usurpation d'identité ou contenu illicite entraîne la suppression définitive du profil.
+        </p>
+        <h2 style="color:var(--blue-bright);">Politique de Confidentialité</h2>
+        <p class="muted">
+          1. Données collectées : pseudo, e-mail, date de naissance, ville, rôle, photos et numéro WhatsApp.<br />
+          2. Protection WhatsApp : les numéros WhatsApp sont stockés dans la table isolée <code>profile_contacts</code> et masqués dans l'interface publique des clients ; seul l'administrateur y a accès.<br />
+          3. Sécurité : authentification Supabase, politiques RLS et stockage séparé des photos de profil et photos complètes.<br />
+          4. Droits : vous pouvez demander la modification ou la suppression de vos données auprès de l'administration.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODALE DÉTAIL PROFIL -->
+  <div id="profileModal" class="modal hidden">
+    <div class="panel modal-box">
+      <div id="modalBody"></div>
+      <button type="button" id="closeModalBtn" class="btn" style="width:100%; margin-top:12px;">Fermer</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://zttelfvmhqieyqbsmsdm.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_qlEOMi1prNyZdeqMY6ghAg_Cy0y7KQw";
+    const ADMIN_WHATSAPP = "2290166434549";
+    const ADMIN_URL = "admin.html";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const BENIN_CITIES = [
+      "Parakou", "Cotonou", "Porto-Novo", "Abomey-Calavi", "Abomey", "Bohicon",
+      "Djougou", "Natitingou", "Lokossa", "Ouidah", "Kandi", "Malanville",
+      "Pobè", "Sakété", "Savè", "Dassa-Zoumè", "Glazoué", "Comè", "Grand-Popo",
+      "Covè", "Banikoara", "Nikki", "Tchaourou", "Allada", "Aplahoué"
+    ];
+
+    const SERVICES_LIST = [
+      { title: "Appartements meublés", desc: "Séjours confortables et sécurisés." },
+      { title: "Tables de boissons", desc: "Réservation VIP pour soirées et événements." },
+      { title: "Massages", desc: "Détente et soins sur rendez-vous." },
+      { title: "Escorte Girls & Hommes", desc: "Accompagnement discret sur réservation." },
+      { title: "Bizzi Girls", desc: "Profils dédiés avec mise en relation encadrée." }
+    ];
+
+    const ESCORT_ROLES = new Set(["escorte_fille", "bizzi_girl", "escorte_homme"]);
+    const GIRL_ROLES = new Set(["escorte_fille", "bizzi_girl"]);
+
+    let deferredPrompt = null;
+    let currentUser = null;
+    let currentProfile = null;
+    let allProfilesCache = [];
+    let brandClicks = [];
+
+    function escapeHtml(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function setNotice(el, msg, type = "") {
+      el.textContent = msg;
+      el.className = `notice ${type}`.trim();
+      el.classList.remove("hidden");
+    }
+
+    function isAdult18(dateStr) {
+      if (!dateStr) return false;
+      const d = new Date(dateStr);
+      const now = new Date();
+      let age = now.getFullYear() - d.getFullYear();
+      const m = now.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+      return age >= 18;
+    }
+
+    function isValidPassword(pw) {
+      return typeof pw === "string" && pw.length >= 8 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
+    }
+
+    function publicStorageUrl(bucket, path) {
+      if (!path) return "";
+      if (/^https?:\/\//i.test(path)) return path;
+      return sb.storage.from(bucket).getPublicUrl(path).data?.publicUrl || "";
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll("nav [data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      ["home", "services", "members", "profile", "auth", "legal"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "profile") renderMyProfile();
+    }
+
+    document.querySelectorAll("[data-tab]").forEach((el) => {
+      el.addEventListener("click", () => switchTab(el.dataset.tab));
+    });
+
+    // Villes du Bénin (Parakou en haut)
+    const citySelect = document.getElementById("signupCity");
+    citySelect.innerHTML = BENIN_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+    // Voir / masquer mot de passe
+    document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.togglePw);
+        input.type = input.type === "password" ? "text" : "password";
+        btn.textContent = input.type === "password" ? "Voir" : "Masquer";
+      });
+    });
+
+    // Accès admin discret (5 clics sur le nom)
+    document.getElementById("brandTrigger").addEventListener("click", () => {
+      const now = Date.now();
+      brandClicks = brandClicks.filter((t) => now - t < 3000);
+      brandClicks.push(now);
+      if (brandClicks.length >= 5) {
+        brandClicks = [];
+        window.location.href = ADMIN_URL;
+      }
+    });
+
+    // PWA Install
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installAppBtn").classList.remove("hidden");
+    });
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert("Sur Android : menu du navigateur → 'Installer l'application'. Sur iPhone : Partager → 'Sur l'écran d'accueil'.");
+      }
+    }
+    document.getElementById("installAppBtn").addEventListener("click", triggerInstall);
+    document.getElementById("homeInstallHint").addEventListener("click", triggerInstall);
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    // Rendu services
+    document.getElementById("homeServicesGrid").innerHTML = SERVICES_LIST.map((s) => `
+      <div class="card">
+        <strong>${escapeHtml(s.title)}</strong>
+        <div class="muted">${escapeHtml(s.desc)}</div>
+        <button type="button" class="btn btn-primary" data-tab="services">Réserver</button>
+      </div>
+    `).join("");
+    document.querySelectorAll("#homeServicesGrid [data-tab]").forEach((b) => b.addEventListener("click", () => switchTab("services")));
+
+    function openProfileModal(p) {
+      const isEscort = ESCORT_ROLES.has(p.role);
+      const photo = (isEscort ? publicStorageUrl("full-body-photos", p.full_photo_path) : "")
+        || publicStorageUrl("avatar", p.avatar_path);
+      const contactMsg = encodeURIComponent(
+        `Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le profil : ${p.display_name} (${p.role}, ${p.city}).`
+      );
+      document.getElementById("modalBody").innerHTML = `
+        ${photo ? `<img src="${escapeHtml(photo)}" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;border:2px solid var(--blue-bright);margin-bottom:10px;" />` : ""}
+        <h3 style="margin:0 0 6px;color:var(--blue-bright);">${escapeHtml(p.display_name)}</h3>
+        <div class="muted">Ville : ${escapeHtml(p.city || "—")} • Rôle : ${escapeHtml(p.role || "—")} • Statut : ${escapeHtml(p.account_status || "pending")}</div>
+        <div class="muted" style="margin-top:6px;">WhatsApp : <em>Masqué (réservé à l'administration)</em></div>
+        ${isEscort ? `<a class="btn btn-primary" style="width:100%;margin-top:12px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${contactMsg}">Entrer en contact (via Admin)</a>` : ""}
+      `;
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("profileModal").classList.add("hidden"));
+
+    async function loadProfiles() {
+      const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false }).limit(100);
+      if (error) return;
+      allProfilesCache = data || [];
+
+      const girls = allProfilesCache.filter((p) => GIRL_ROLES.has(p.role));
+      document.getElementById("homeGirlsGrid").innerHTML = (girls.length ? girls : allProfilesCache).map((p) => {
+        const img = publicStorageUrl("full-body-photos", p.full_photo_path) || publicStorageUrl("avatar", p.avatar_path);
+        return `
+          <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
+            ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card" style="height:230px;justify-content:center;align-items:center;">EXCELLENCE HOUSE</div>`}
+            <strong>${escapeHtml(p.display_name)}</strong>
+            <div class="muted">${escapeHtml(p.city)} • ${escapeHtml(p.role)}</div>
+          </div>
+        `;
+      }).join("") || `<div class="muted">Aucun profil inscrit pour le moment.</div>`;
+
+      document.getElementById("membersGrid").innerHTML = allProfilesCache.map((p) => {
+        const img = publicStorageUrl("avatar", p.avatar_path) || publicStorageUrl("full-body-photos", p.full_photo_path);
+        const isEscort = ESCORT_ROLES.has(p.role);
+        const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name} (${p.role}, ${p.city}).`);
+        return `
+          <div class="card">
+            ${img ? `<img src="${escapeHtml(img)}" alt="" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;" />` : ""}
+            <strong data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">${escapeHtml(p.display_name)}</strong>
+            <div class="muted">${escapeHtml(p.city)} • ${escapeHtml(p.role)}</div>
+            <div class="muted">WhatsApp : Masqué</div>
+            ${isEscort ? `<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${msg}">Entrer en contact</a>` : ""}
+          </div>
+        `;
+      }).join("") || `<div class="muted">Aucun membre.</div>`;
+
+      document.querySelectorAll("[data-pid]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const found = allProfilesCache.find((x) => x.id === el.dataset.pid);
+          if (found) openProfileModal(found);
+        });
+      });
+    }
+
+    function renderMyProfile() {
+      const box = document.getElementById("myProfileContent");
+      if (!currentUser || !currentProfile) {
+        box.innerHTML = "Connectez-vous pour voir votre profil.";
+        return;
+      }
+      const p = currentProfile;
+      const avatar = publicStorageUrl("avatar", p.avatar_path);
+      const full = publicStorageUrl("full-body-photos", p.full_photo_path);
+      box.innerHTML = `
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+          ${avatar ? `<img src="${escapeHtml(avatar)}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-bright);" />` : ""}
+          <div>
+            <div><strong>Pseudo :</strong> ${escapeHtml(p.display_name)}</div>
+            <div><strong>E-mail :</strong> ${escapeHtml(p.email || currentUser.email)}</div>
+            <div><strong>Ville :</strong> ${escapeHtml(p.city)}</div>
+            <div><strong>Rôle :</strong> ${escapeHtml(p.role)}</div>
+            <div><strong>Statut :</strong> ${escapeHtml(p.account_status)}</div>
+            <div><strong>WhatsApp :</strong> <em>Masqué aux clients (visible par l'admin)</em></div>
+          </div>
+        </div>
+        ${ESCORT_ROLES.has(p.role) && full ? `<div style="margin-top:14px;"><strong>Photo complète :</strong><br /><img src="${escapeHtml(full)}" style="max-width:320px;width:100%;border-radius:12px;border:2px solid var(--blue-bright);margin-top:6px;" /></div>` : ""}
+      `;
+    }
+
+    // Auth onglets
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const resetForm = document.getElementById("resetForm");
+    document.getElementById("showLoginBtn").addEventListener("click", () => {
+      loginForm.classList.remove("hidden"); signupForm.classList.add("hidden"); resetForm.classList.add("hidden");
+    });
+    document.getElementById("showSignupBtn").addEventListener("click", () => {
+      signupForm.classList.remove("hidden"); loginForm.classList.add("hidden"); resetForm.classList.add("hidden");
+    });
+    document.getElementById("showResetBtn").addEventListener("click", () => {
+      resetForm.classList.remove("hidden"); loginForm.classList.add("hidden"); signupForm.classList.add("hidden");
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const st = document.getElementById("loginStatus");
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById("loginEmail").value.trim(),
+        password: document.getElementById("loginPassword").value
+      });
+      if (error) return setNotice(st, error.message, "err");
+      setNotice(st, "Connexion réussie.", "ok");
+      switchTab("profile");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+    });
+
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const st = document.getElementById("signupStatus");
+      const birth = document.getElementById("signupBirth").value;
+      if (!isAdult18(birth)) return setNotice(st, "Inscription interdite aux moins de 18 ans.", "err");
+
+      const pw = document.getElementById("signupPassword").value;
+      if (!isValidPassword(pw)) return setNotice(st, "Mot de passe : minimum 8 caractères avec lettres et chiffres.", "err");
+
+      const role = document.getElementById("signupRole").value;
+      const avatarFile = document.getElementById("signupAvatar").files?.[0];
+      const fullFile = document.getElementById("signupFullPhoto").files?.[0];
+      if (!avatarFile) return setNotice(st, "Photo de profil obligatoire.", "err");
+      if (ESCORT_ROLES.has(role) && !fullFile) return setNotice(st, "Photo complète obligatoire pour Escorte et Bizzi Girl.", "err");
+
+      const email = document.getElementById("signupEmail").value.trim();
+      const pseudo = document.getElementById("signupPseudo").value.trim();
+      const city = document.getElementById("signupCity").value;
+      const whatsapp = document.getElementById("signupWhatsapp").value.trim();
+
+      const { data: authData, error: authErr } = await sb.auth.signUp({ email, password: pw });
+      if (authErr) return setNotice(st, authErr.message, "err");
+      const uid = authData.user?.id;
+      if (!uid) return setNotice(st, "Vérifiez votre boîte e-mail pour confirmer votre compte.", "ok");
+
+      const extA = (avatarFile.name.split(".").pop() || "jpg").toLowerCase();
+      const avatarPath = `${uid}/avatar_${Date.now()}.${extA}`;
+      const { error: upAErr } = await sb.storage.from("Avatar").upload(avatarPath, avatarFile, { upsert: true });
+      if (upAErr) return setNotice(st, `Avatar : ${upAErr.message}`, "err");
+
+      let fullPath = null;
+      if (fullFile) {
+        const extF = (fullFile.name.split(".").pop() || "jpg").toLowerCase();
+        fullPath = `${uid}/full_${Date.now()}.${extF}`;
+        const { error: upFErr } = await sb.storage.from("full-body-photos").upload(fullPath, fullFile, { upsert: true });
+        if (upFErr) return setNotice(st, `Photo complète : ${upFErr.message}`, "err");
+      }
+
+      const { error: profErr } = await sb.from("profiles").upsert({
+        id: uid, display_name: pseudo, email, birth_date: birth, city, role,
+        avatar_path: avatarPath, full_photo_path: fullPath, account_status: "pending"
+      }, { onConflict: "id" });
+      if (profErr) return setNotice(st, `Profil : ${profErr.message}`, "err");
+
+      const { error: waErr } = await sb.rpc("upsert_my_profile_contact", { p_whatsapp: whatsapp });
+      if (waErr) return setNotice(st, `WhatsApp : ${waErr.message}`, "err");
+
+      setNotice(st, "Inscription réussie et numéro WhatsApp enregistré.", "ok");
+      await loadProfiles();
+    });
+
+    // Mot de passe oublié OTP 6 chiffres
+    document.getElementById("sendOtpBtn").addEventListener("click", async () => {
+      const st = document.getElementById("resetStatus");
+      const email = document.getElementById("resetEmail").value.trim();
+      if (!email) return setNotice(st, "Entrez votre adresse e-mail.", "err");
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+      if (error) return setNotice(st, error.message, "err");
+      setNotice(st, "Code OTP envoyé par e-mail (configurez le template OTP 6 chiffres dans Supabase Auth).", "ok");
+    });
+
+    resetForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const st = document.getElementById("resetStatus");
+      const email = document.getElementById("resetEmail").value.trim();
+      const token = document.getElementById("resetOtp").value.trim();
+      const password = document.getElementById("resetNewPassword").value;
+      if (!/^\d{6}$/.test(token)) return setNotice(st, "Entrez un code OTP à 6 chiffres.", "err");
+      if (!isValidPassword(password)) return setNotice(st, "Nouveau mot de passe : min. 8 caractères avec lettres et chiffres.", "err");
+
+      const { error: vErr } = await sb.auth.verifyOtp({ email, token, type: "recovery" });
+      if (vErr) return setNotice(st, vErr.message, "err");
+      const { error: uErr } = await sb.auth.updateUser({ password });
+      if (uErr) return setNotice(st, uErr.message, "err");
+      setNotice(st, "Mot de passe mis à jour avec succès.", "ok");
+    });
+
+    // Réservations → WhatsApp Admin
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const st = document.getElementById("bookingStatus");
+      if (!currentUser) return setNotice(st, "Connectez-vous pour réserver.", "err");
+      const service = document.getElementById("bookingService").value;
+      const date = document.getElementById("bookingDate").value;
+      const time = document.getElementById("bookingTime").value;
+      const notes = document.getElementById("bookingNotes").value.trim();
+
+      const { error } = await sb.from("bookings").insert({
+        client_id: currentUser.id, service_type: service, booking_date: date, time_slot: time, notes
+      });
+      if (error) return setNotice(st, error.message, "err");
+
+      const msg = encodeURIComponent(
+        `Nouvelle réservation EXCELLENCE HOUSE :\nService : ${service}\nDate : ${date}\nHeure : ${time}\nClient : ${currentProfile?.display_name || currentUser.email}\nNote : ${notes || "—"}`
+      );
+      window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
+      setNotice(st, "Réservation enregistrée et transmise sur WhatsApp.", "ok");
+    });
+
+    // Abonnements → MoMo Admin
+    document.getElementById("subForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const st = document.getElementById("subStatus");
+      if (!currentUser) return setNotice(st, "Connectez-vous pour demander un abonnement.", "err");
+      const plan = document.getElementById("subPlan").value;
+      const prices = { hebdomadaire: 5000, quinzaine: 9000, mensuel: 15000, annuel: 120000 };
+      const momo = document.getElementById("subMomo").value.trim();
+      const ref = document.getElementById("subRef").value.trim();
+
+      const { error } = await sb.from("subscription_requests").insert({
+        client_id: currentUser.id, plan_type: plan, amount_fcfa: prices[plan], momo_phone: momo, payment_reference: ref
+      });
+      if (error) return setNotice(st, error.message, "err");
+      setNotice(st, "Demande d'abonnement envoyée à l'administration.", "ok");
+    });
+
+    async function syncSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      currentUser = session?.user || null;
+      const badge = document.getElementById("authBadge");
+      const logoutBtn = document.getElementById("logoutBtn");
+      if (!currentUser) {
+        currentProfile = null;
+        badge.textContent = "Invité";
+        logoutBtn.classList.add("hidden");
+        renderMyProfile();
+        return;
+      }
+      badge.textContent = currentUser.email;
+      logoutBtn.classList.remove("hidden");
+      const { data } = await sb.from("profiles").select("*").eq("id", currentUser.id).single();
+      currentProfile = data || null;
+      renderMyProfile();
+    }
+
+    sb.auth.onAuthStateChange(syncSession);
+    syncSession();
+    loadProfiles();
+  </script>
+</body>
+</html>
