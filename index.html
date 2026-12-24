@@ -18,8 +18,9 @@
       --muted: #cbd5e1;
       --ok: #38b778;
       --err: #e05252;
-      --glow: 0 0 16px rgba(96, 165, 250, 0.35);
+      --glow: 0 0 18px rgba(96, 165, 250, 0.42);
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -27,48 +28,161 @@
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 14px 14px 48px; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+    }
+
     header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 14px 16px; background: var(--surface); border: 2px solid var(--blue-bright);
-      box-shadow: var(--glow); border-radius: 14px; position: sticky; top: 8px; z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 2px solid var(--blue-bright);
+      box-shadow: var(--glow);
+      border-radius: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
     }
-    .brand { font-size: 18px; font-weight: 900; letter-spacing: 0.06em; color: var(--blue-bright); cursor: pointer; }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--blue-bright);
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
     .btn, input, select, textarea {
-      border: 2px solid var(--blue-bright); background: var(--surface-2); color: var(--text);
-      border-radius: 10px; padding: 10px 12px; font-size: 14px;
+      border: 2px solid var(--blue-bright);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
     }
+
     .btn {
-      cursor: pointer; font-weight: 700; text-decoration: none; display: inline-flex;
-      align-items: center; justify-content: center; gap: 6px; box-shadow: 0 0 10px rgba(96,165,250,0.22);
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.25);
     }
+
     .btn.active, .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #93c5fd; color: #fff;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #93c5fd;
+      color: #fff;
+      box-shadow: var(--glow);
     }
+
     .panel {
-      background: var(--surface); border: 2px solid var(--blue-bright); box-shadow: var(--glow);
-      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      background: var(--surface);
+      border: 2px solid var(--blue-bright);
+      box-shadow: var(--glow);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
     .card {
-      background: var(--surface-2); border: 2px solid var(--blue-bright); box-shadow: 0 0 12px rgba(96,165,250,0.24);
-      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+      background: var(--surface-2);
+      border: 2px solid var(--blue-bright);
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.28);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .card img { width: 100%; height: 230px; object-fit: cover; border-radius: 10px; border: 2px solid var(--blue-bright); background: var(--surface); }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+
+    .card img {
+      width: 100%;
+      height: 290px;
+      object-fit: contain;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 2px solid var(--blue-bright);
+    }
+
+    .card-placeholder {
+      width: 100%;
+      height: 290px;
+      border-radius: 10px;
+      border: 2px solid var(--blue-bright);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--blue-bright);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
     .field label { font-size: 13px; color: var(--muted); }
     .pw-row { display: flex; gap: 8px; }
     .pw-row input { flex: 1; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .notice { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--blue-bright); background: var(--surface-2); font-size: 13px; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .notice {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--blue-bright);
+      background: var(--surface-2);
+      font-size: 13px;
+    }
+
     .notice.ok { border-color: var(--ok); color: #a7f3d0; }
     .notice.err { border-color: var(--err); color: #fecaca; }
+
     .modal {
-      position: fixed; inset: 0; background: rgba(2, 6, 15, 0.85); display: flex;
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
-    .modal-box { max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; }
+
+    .modal-box {
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -245,22 +359,74 @@
       </div>
     </section>
 
-    <!-- CGU & CONFIDENTIALITÉ -->
+    <!-- CGU & CONFIDENTIALITÉ (VERSION DÉTAILLÉE) -->
     <section id="tab-legal" class="hidden">
       <div class="panel">
-        <h2 style="color:var(--blue-bright);">Conditions Générales d'Utilisation (CGU)</h2>
+        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Conditions Générales d'Utilisation (CGU) — EXCELLENCE HOUSE</h2>
+        <p class="muted"><strong>Dernière mise à jour :</strong> Décembre 2026 • <strong>Zone d'opération :</strong> Bénin (Parakou, Glazoué, Cotonou et villes partenaires).</p>
+
+        <h3 style="color:var(--blue-bright); margin-top:16px;">1. Objet et acceptation</h3>
         <p class="muted">
-          1. Accès réservé aux personnes majeures (18 ans révolus). Toute fausse déclaration entraîne la suspension immédiate du compte.<br />
-          2. EXCELLENCE HOUSE agit comme plateforme de mise en relation et de réservation (appartements meublés, tables de boissons, massages, accompagnement).<br />
-          3. Les réservations sont transmises à l'administration via WhatsApp et les abonnements sont vérifiés sur justificatif MoMo.<br />
-          4. Tout comportement abusif, usurpation d'identité ou contenu illicite entraîne la suppression définitive du profil.
+          Les présentes Conditions Générales d'Utilisation régissent l'accès et l'utilisation de l'application web et mobile (PWA) <strong>EXCELLENCE HOUSE</strong>. En créant un compte, en parcourant les profils ou en effectuant une réservation, vous acceptez sans réserve l'intégralité de ces conditions.
         </p>
-        <h2 style="color:var(--blue-bright);">Politique de Confidentialité</h2>
+
+        <h3 style="color:var(--blue-bright);">2. Condition d'âge (18 ans minimum)</h3>
         <p class="muted">
-          1. Données collectées : pseudo, e-mail, date de naissance, ville, rôle, photos et numéro WhatsApp.<br />
-          2. Protection WhatsApp : les numéros WhatsApp sont stockés dans la table isolée <code>profile_contacts</code> et masqués dans l'interface publique des clients ; seul l'administrateur y a accès.<br />
-          3. Sécurité : authentification Supabase, politiques RLS et stockage séparé des photos de profil et photos complètes.<br />
-          4. Droits : vous pouvez demander la modification ou la suppression de vos données auprès de l'administration.
+          L'accès à la plateforme est strictement réservé aux personnes majeures âgées d'au moins <strong>18 ans révolus</strong>. Lors de l'inscription, chaque utilisateur renseigne sa date de naissance. Toute fausse déclaration, usurpation d'identité ou tentative d'accès par un mineur entraîne la suspension immédiate et la suppression du compte.
+        </p>
+
+        <h3 style="color:var(--blue-bright);">3. Rôle de la plateforme et services proposés</h3>
+        <p class="muted">
+          EXCELLENCE HOUSE agit comme interface de présentation, de pré-réservation et de mise en relation encadrée pour les services suivants : appartements meublés, tables de boissons, massages, accompagnement (escorte girls / hommes) et profils Bizzi Girls. La plateforme ne garantit pas la disponibilité permanente d'un prestataire sans validation préalable de l'administration.
+        </p>
+
+        <h3 style="color:var(--blue-bright);">4. Réservations, abonnements et paiements MoMo</h3>
+        <p class="muted">
+          Les demandes de réservation (date, heure, service) sont enregistrées puis transmises vers le canal WhatsApp de l'administration pour confirmation. Les formules d'abonnement (hebdomadaire, quinzaine, mensuel, annuel) font l'objet d'un règlement sur le numéro Mobile Money (MoMo) indiqué par l'administration et d'une vérification de référence de transaction. Sauf mention contraire écrite, les frais d'abonnement déjà validés et activés ne sont pas remboursables, et tout litige de paiement doit être signalé avec la preuve de transaction.
+        </p>
+
+        <h3 style="color:var(--blue-bright);">5. Règles de conduite et modération</h3>
+        <p class="muted">
+          Il est strictement interdit de publier des photos volées, non consenties ou trompeuses, de harceler d'autres membres, de contourner les règles de sécurité ou de diffuser du contenu illicite. L'administrateur dispose du droit de mettre un compte en attente, de le suspendre ou de le supprimer définitivement en cas de manquement.
+        </p>
+
+        <h3 style="color:var(--blue-bright);">6. Limitation de responsabilité</h3>
+        <p class="muted">
+          EXCELLENCE HOUSE met en œuvre des moyens raisonnables pour maintenir le service accessible (hébergement, base de données, stockage), mais ne saurait être tenue responsable des interruptions temporaires liées au réseau, aux opérateurs télécoms, aux maintenances ou aux comportements individuels des utilisateurs en dehors du cadre contrôlé par l'administration.
+        </p>
+
+        <hr style="border:0; border-top:2px solid rgba(96,165,250,0.35); margin:22px 0;" />
+
+        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Politique de Confidentialité — EXCELLENCE HOUSE</h2>
+
+        <h3 style="color:var(--blue-bright);">1. Données collectées</h3>
+        <p class="muted">
+          Lors de l'inscription et de l'utilisation du service, nous collectons : pseudo, adresse e-mail, date de naissance, ville (Bénin), rôle choisi, type de service, photo de profil, photo complète (le cas échéant), numéro WhatsApp, ainsi que l'historique des réservations et demandes d'abonnement.
+        </p>
+
+        <h3 style="color:var(--blue-bright);">2. Finalités du traitement</h3>
+        <p class="muted">
+          Vos données servent à : créer et sécuriser votre compte, vérifier l'éligibilité 18+, afficher les profils publics autorisés, traiter vos réservations et abonnements, prévenir la fraude et assurer le support administratif.
+        </p>
+
+        <h3 style="color:var(--blue-bright);">3. Protection et isolation des numéros WhatsApp</h3>
+        <p class="muted">
+          Les numéros WhatsApp ne sont pas exposés dans les fiches publiques destinées aux clients. Ils sont enregistrés dans une table dédiée (<code>profile_contacts</code>) protégée par des règles d'accès (RLS) et une fonction RPC contrôlée. Seul l'utilisateur concerné (pour son propre enregistrement) et l'administrateur autorisé peuvent les consulter dans l'espace de gestion.
+        </p>
+
+        <h3 style="color:var(--blue-bright);">4. Hébergement, stockage et sécurité</h3>
+        <p class="muted">
+          L'authentification, la base de données et les fichiers médias sont hébergés sur Supabase avec chiffrement en transit (HTTPS), et l'interface est diffusée via Netlify. Les mots de passe doivent respecter un minimum de 8 caractères combinant lettres et chiffres.
+        </p>
+
+        <h3 style="color:var(--blue-bright);">5. Conservation des données</h3>
+        <p class="muted">
+          Les données de compte sont conservées tant que le profil est actif ou nécessaire au suivi administratif et comptable des abonnements. En cas de suppression de compte, les informations associées sont retirées selon les contraintes techniques de la base (hors éventuelles obligations légales ou preuves de litige).
+        </p>
+
+        <h3 style="color:var(--blue-bright);">6. Vos droits et contact</h3>
+        <p class="muted">
+          Vous pouvez demander l'accès, la rectification ou la suppression de vos informations personnelles, ainsi que la désactivation de votre compte, en contactant l'administration d'EXCELLENCE HOUSE via le canal officiel indiqué sur la plateforme (WhatsApp : <strong>+229 01 66 43 45 49</strong>).
         </p>
       </div>
     </section>
@@ -350,11 +516,9 @@
       el.addEventListener("click", () => switchTab(el.dataset.tab));
     });
 
-    // Villes du Bénin (Parakou en haut)
     const citySelect = document.getElementById("signupCity");
     citySelect.innerHTML = BENIN_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
 
-    // Voir / masquer mot de passe
     document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const input = document.getElementById(btn.dataset.togglePw);
@@ -363,7 +527,6 @@
       });
     });
 
-    // Accès admin discret (5 clics sur le nom)
     document.getElementById("brandTrigger").addEventListener("click", () => {
       const now = Date.now();
       brandClicks = brandClicks.filter((t) => now - t < 3000);
@@ -374,7 +537,6 @@
       }
     });
 
-    // PWA Install
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -397,7 +559,6 @@
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
 
-    // Rendu services
     document.getElementById("homeServicesGrid").innerHTML = SERVICES_LIST.map((s) => `
       <div class="card">
         <strong>${escapeHtml(s.title)}</strong>
@@ -415,7 +576,7 @@
         `Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le profil : ${p.display_name} (${p.role}, ${p.city}).`
       );
       document.getElementById("modalBody").innerHTML = `
-        ${photo ? `<img src="${escapeHtml(photo)}" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;border:2px solid var(--blue-bright);margin-bottom:10px;" />` : ""}
+        ${photo ? `<img src="${escapeHtml(photo)}" alt="" style="width:100%;max-height:70vh;object-fit:contain;background:var(--surface);border-radius:12px;border:2px solid var(--blue-bright);margin-bottom:10px;" />` : ""}
         <h3 style="margin:0 0 6px;color:var(--blue-bright);">${escapeHtml(p.display_name)}</h3>
         <div class="muted">Ville : ${escapeHtml(p.city || "—")} • Rôle : ${escapeHtml(p.role || "—")} • Statut : ${escapeHtml(p.account_status || "pending")}</div>
         <div class="muted" style="margin-top:6px;">WhatsApp : <em>Masqué (réservé à l'administration)</em></div>
@@ -435,7 +596,7 @@
         const img = publicStorageUrl("full-body-photos", p.full_photo_path) || publicStorageUrl("avatar", p.avatar_path);
         return `
           <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
-            ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card" style="height:230px;justify-content:center;align-items:center;">EXCELLENCE HOUSE</div>`}
+            ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card-placeholder">EXCELLENCE HOUSE</div>`}
             <strong>${escapeHtml(p.display_name)}</strong>
             <div class="muted">${escapeHtml(p.city)} • ${escapeHtml(p.role)}</div>
           </div>
@@ -448,7 +609,7 @@
         const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name} (${p.role}, ${p.city}).`);
         return `
           <div class="card">
-            ${img ? `<img src="${escapeHtml(img)}" alt="" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;" />` : ""}
+            ${img ? `<img src="${escapeHtml(img)}" alt="" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;" />` : `<div class="card-placeholder" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">EXCELLENCE HOUSE</div>`}
             <strong data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">${escapeHtml(p.display_name)}</strong>
             <div class="muted">${escapeHtml(p.city)} • ${escapeHtml(p.role)}</div>
             <div class="muted">WhatsApp : Masqué</div>
@@ -486,11 +647,10 @@
             <div><strong>WhatsApp :</strong> <em>Masqué aux clients (visible par l'admin)</em></div>
           </div>
         </div>
-        ${ESCORT_ROLES.has(p.role) && full ? `<div style="margin-top:14px;"><strong>Photo complète :</strong><br /><img src="${escapeHtml(full)}" style="max-width:320px;width:100%;border-radius:12px;border:2px solid var(--blue-bright);margin-top:6px;" /></div>` : ""}
+        ${ESCORT_ROLES.has(p.role) && full ? `<div style="margin-top:14px;"><strong>Photo complète :</strong><br /><img src="${escapeHtml(full)}" style="max-width:340px;width:100%;max-height:70vh;object-fit:contain;background:var(--surface);border-radius:12px;border:2px solid var(--blue-bright);margin-top:6px;" /></div>` : ""}
       `;
     }
 
-    // Auth onglets
     const loginForm = document.getElementById("loginForm");
     const signupForm = document.getElementById("signupForm");
     const resetForm = document.getElementById("resetForm");
@@ -571,7 +731,6 @@
       await loadProfiles();
     });
 
-    // Mot de passe oublié OTP 6 chiffres
     document.getElementById("sendOtpBtn").addEventListener("click", async () => {
       const st = document.getElementById("resetStatus");
       const email = document.getElementById("resetEmail").value.trim();
@@ -597,7 +756,6 @@
       setNotice(st, "Mot de passe mis à jour avec succès.", "ok");
     });
 
-    // Réservations → WhatsApp Admin
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const st = document.getElementById("bookingStatus");
@@ -619,7 +777,6 @@
       setNotice(st, "Réservation enregistrée et transmise sur WhatsApp.", "ok");
     });
 
-    // Abonnements → MoMo Admin
     document.getElementById("subForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const st = document.getElementById("subStatus");
