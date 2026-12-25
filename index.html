@@ -799,9 +799,11 @@
       const p = currentProfile;
       const avatar = publicStorageUrl("avatars", p.avatar_path);
       const full = publicStorageUrl("full-body-photos", p.full_photo_path);
+      const isEscort = ESCORT_ROLES.has(p.role);
+
       box.innerHTML = `
         <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;">
-          ${avatar ? `<img src="${escapeHtml(avatar)}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-bright);" />` : ""}
+          ${avatar ? `<img src="${escapeHtml(avatar)}" alt="Avatar" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-bright);" />` : ""}
           <div style="text-align:left;">
             <div><strong>Pseudo :</strong> ${escapeHtml(p.display_name)}</div>
             <div><strong>E-mail :</strong> ${escapeHtml(p.email || currentUser.email)}</div>
@@ -811,8 +813,76 @@
             <div><strong>WhatsApp :</strong> <em>Masqué aux clients (visible par l'admin)</em></div>
           </div>
         </div>
-        ${ESCORT_ROLES.has(p.role) && full ? `<div style="margin-top:14px;"><strong>Photo complète :</strong><br /><img src="${escapeHtml(full)}" style="max-width:340px;width:100%;max-height:70vh;object-fit:contain;background:var(--surface);border-radius:12px;border:2px solid var(--blue-bright);margin-top:6px;" /></div>` : ""}
+
+        <form id="changeAvatarForm" style="max-width:440px;margin:18px auto 0;text-align:left;">
+          <div class="field">
+            <label>Changer ma photo de profil</label>
+            <input id="newAvatarFile" type="file" accept="image/*" required />
+          </div>
+          ${isEscort ? `
+            <div class="field">
+              <label>Changer ma photo complète (optionnel)</label>
+              <input id="newFullPhotoFile" type="file" accept="image/*" />
+            </div>
+          ` : ""}
+          <button type="submit" id="saveAvatarBtn" class="btn btn-primary" style="width:100%;">Enregistrer la nouvelle photo</button>
+          <div id="avatarStatus" class="notice hidden"></div>
+        </form>
+
+        ${isEscort && full ? `<div style="margin-top:16px;"><strong>Photo complète :</strong><br /><img src="${escapeHtml(full)}" style="max-width:340px;width:100%;max-height:70vh;object-fit:contain;background:var(--surface);border-radius:12px;border:2px solid var(--blue-bright);margin-top:6px;" /></div>` : ""}
       `;
+
+      const form = document.getElementById("changeAvatarForm");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const st = document.getElementById("avatarStatus");
+        const btn = document.getElementById("saveAvatarBtn");
+        const avatarFile = document.getElementById("newAvatarFile").files?.[0];
+        const fullFile = document.getElementById("newFullPhotoFile")?.files?.[0] || null;
+
+        if (!avatarFile) return setNotice(st, "Sélectionnez une image.", "err");
+
+        btn.disabled = true;
+        setNotice(st, "Téléversement en cours...");
+
+        try {
+          const uid = currentUser.id;
+          const extA = (avatarFile.name.split(".").pop() || "jpg").toLowerCase();
+          const avatarPath = `${uid}/avatar_${Date.now()}.${extA}`;
+
+          const { error: upAErr } = await sb.storage
+            .from("avatars")
+            .upload(avatarPath, avatarFile, { upsert: true });
+          if (upAErr) throw new Error(`Avatar : ${upAErr.message}`);
+
+          const updates = { avatar_path: avatarPath };
+
+          if (fullFile) {
+            const extF = (fullFile.name.split(".").pop() || "jpg").toLowerCase();
+            const fullPath = `${uid}/full_${Date.now()}.${extF}`;
+            const { error: upFErr } = await sb.storage
+              .from("full-body-photos")
+              .upload(fullPath, fullFile, { upsert: true });
+            if (upFErr) throw new Error(`Photo complète : ${upFErr.message}`);
+            updates.full_photo_path = fullPath;
+          }
+
+          const { error: dbErr } = await sb
+            .from("profiles")
+            .update(updates)
+            .eq("id", uid);
+          if (dbErr) throw new Error(`Profil : ${dbErr.message}`);
+
+          await syncSession();
+          await loadProfiles();
+          setNotice(document.getElementById("avatarStatus") || st, "Photo de profil mise à jour.", "ok");
+        } catch (err) {
+          setNotice(st, err.message || "Erreur lors de la mise à jour.", "err");
+        } finally {
+          const nextBtn = document.getElementById("saveAvatarBtn");
+          if (nextBtn) nextBtn.disabled = false;
+        }
+      });
     }
 
     document.getElementById("showLoginBtn").addEventListener("click", () => setAuthMode("login"));
