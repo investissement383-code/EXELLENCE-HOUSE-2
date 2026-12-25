@@ -55,8 +55,14 @@
       padding: 10px 14px;
       font-size: 14px;
     }
-    .btn { cursor: pointer; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #93c5fd; color: #fff; }
+    .btn {
+      cursor: pointer; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #93c5fd; color: #fff;
+    }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 13px; color: var(--muted); }
@@ -69,7 +75,10 @@
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border-bottom: 1px solid rgba(96,165,250,0.22); padding: 10px 8px; text-align: left; vertical-align: top; }
+    th, td {
+      border-bottom: 1px solid rgba(96,165,250,0.22);
+      padding: 10px 8px; text-align: left; vertical-align: top;
+    }
     th { color: #93c5fd; }
     .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none !important; }
@@ -179,6 +188,21 @@
       loginNotice.classList.remove("hidden");
     }
 
+    function formatErrorFr(err) {
+      const raw = typeof err === "string" ? err : (err?.message || "");
+      const msg = raw.toLowerCase();
+      if (!raw || msg.includes("failed to fetch") || msg.includes("networkerror")) {
+        return "Problème de connexion réseau : impossible de joindre Supabase.";
+      }
+      if (msg.includes("invalid login credentials")) {
+        return "Adresse e-mail ou mot de passe incorrect.";
+      }
+      if (msg.includes("row-level security") || msg.includes("permission denied")) {
+        return "Accès refusé par les règles de sécurité (RLS).";
+      }
+      return raw;
+    }
+
     function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, (c) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -194,6 +218,35 @@
       });
     });
 
+    async function verifyAdminAndOpen(userId) {
+      const { data: prof, error: pErr } = await sb
+        .from("profiles")
+        .select("id, email, role, account_status")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (pErr) {
+        await sb.auth.signOut();
+        showNotice(`Erreur lecture profil : ${formatErrorFr(pErr)}`, "err");
+        return false;
+      }
+
+      if (!prof || prof.role !== "admin") {
+        await sb.auth.signOut();
+        showNotice(
+          `Accès refusé (id=${userId}, role=${prof?.role ?? "aucun"}).`,
+          "err"
+        );
+        return false;
+      }
+
+      loginCard.classList.add("hidden");
+      dashboardCard.classList.remove("hidden");
+      adminLogoutBtn.classList.remove("hidden");
+      await loadAllData();
+      return true;
+    }
+
     document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       showNotice("Connexion en cours...");
@@ -201,23 +254,15 @@
       const password = document.getElementById("adminPassword").value;
 
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return showNotice(error.message, "err");
+      if (error) return showNotice(formatErrorFr(error), "err");
 
-      const { data: prof, error: pErr } = await sb
-        .from("profiles")
-        .select("role, account_status")
-        .eq("id", data.user.id)
-        .single();
-
-      if (pErr || prof?.role !== "admin") {
-        await sb.auth.signOut();
-        return showNotice("Accès refusé : ce compte n'a pas le rôle admin.", "err");
+      const { data: userData, error: uErr } = await sb.auth.getUser();
+      const uid = userData?.user?.id || data?.user?.id;
+      if (uErr || !uid) {
+        return showNotice("Session introuvable après connexion.", "err");
       }
 
-      loginCard.classList.add("hidden");
-      dashboardCard.classList.remove("hidden");
-      adminLogoutBtn.classList.remove("hidden");
-      await loadAllData();
+      await verifyAdminAndOpen(uid);
     });
 
     adminLogoutBtn.addEventListener("click", async () => {
@@ -225,15 +270,28 @@
       dashboardCard.classList.add("hidden");
       adminLogoutBtn.classList.add("hidden");
       loginCard.classList.remove("hidden");
+      showNotice("Déconnecté.", "ok");
     });
 
     async function loadAllData() {
-      const [{ data: profiles }, { data: contacts }, { data: bookings }, { data: subs }] = await Promise.all([
+      const [
+        { data: profiles, error: prErr },
+        { data: contacts },
+        { data: bookings },
+        { data: subs }
+      ] = await Promise.all([
         sb.from("profiles").select("*").order("created_at", { ascending: false }),
         sb.from("profile_contacts").select("*"),
         sb.from("bookings").select("*").order("created_at", { ascending: false }),
         sb.from("subscription_requests").select("*").order("created_at", { ascending: false })
       ]);
+
+      if (prErr) {
+        dashboardCard.classList.add("hidden");
+        loginCard.classList.remove("hidden");
+        showNotice(`Erreur chargement profils : ${formatErrorFr(prErr)}`, "err");
+        return;
+      }
 
       const contactMap = new Map((contacts || []).map((c) => [c.profile_id, c.whatsapp]));
 
@@ -276,14 +334,23 @@
     }
 
     window.setStatus = async (id, account_status) => {
-      await sb.from("profiles").update({ account_status }).eq("id", id);
+      const { error } = await sb.from("profiles").update({ account_status }).eq("id", id);
+      if (error) return alert(formatErrorFr(error));
       await loadAllData();
     };
 
     window.updateRow = async (table, id, status) => {
-      await sb.from(table).update({ status }).eq("id", id);
+      const { error } = await sb.from(table).update({ status }).eq("id", id);
+      if (error) return alert(formatErrorFr(error));
       await loadAllData();
     };
+
+    (async () => {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user?.id) {
+        await verifyAdminAndOpen(session.user.id);
+      }
+    })();
   </script>
 </body>
 </html>
