@@ -13,11 +13,13 @@
       --surface-2: #111d36;
       --blue: #2563eb;
       --blue-bright: #60a5fa;
+      --blue-glow: #93c5fd;
       --text: #f8fafc;
       --muted: #cbd5e1;
       --ok: #38b778;
       --err: #e05252;
       --glow: 0 0 18px rgba(96, 165, 250, 0.35);
+      --grid-glow: 0 0 10px rgba(96, 165, 250, 0.32), inset 0 0 6px rgba(96, 165, 250, 0.14);
     }
     * { box-sizing: border-box; }
     body {
@@ -26,7 +28,7 @@
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 14px 14px 48px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 14px 14px 48px; }
     .panel {
       background: var(--surface);
       border: 2px solid var(--blue-bright);
@@ -61,9 +63,9 @@
     }
     .btn-primary {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border-color: #93c5fd; color: #fff;
+      border-color: var(--blue-glow); color: #fff;
     }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; white-space: nowrap; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 13px; color: var(--muted); }
     .notice {
@@ -73,14 +75,50 @@
     .notice.ok { border-color: var(--ok); color: #a7f3d0; }
     .notice.err { border-color: var(--err); color: #fecaca; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td {
-      border-bottom: 1px solid rgba(96,165,250,0.22);
-      padding: 10px 8px; text-align: left; vertical-align: top;
+
+    /* Vrai tableau à grille lumineuse épaisseur 2px */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 14px;
+      box-shadow: var(--grid-glow);
     }
-    th { color: #93c5fd; }
-    .muted { color: var(--muted); font-size: 13px; }
+    table.glow-grid {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      border: 2px solid var(--blue-glow);
+      font-size: 13px;
+      background: var(--surface-2);
+    }
+    table.glow-grid th,
+    table.glow-grid td {
+      border: 2px solid var(--blue-bright);
+      padding: 10px 11px;
+      text-align: left;
+      vertical-align: middle;
+      box-shadow: inset 0 0 8px rgba(96, 165, 250, 0.14);
+    }
+    table.glow-grid thead th {
+      background: #132344;
+      color: #dbeafe;
+      font-weight: 700;
+      border-bottom: 2px solid var(--blue-glow);
+      white-space: nowrap;
+    }
+    table.glow-grid tbody tr:nth-child(even) td {
+      background: rgba(15, 28, 56, 0.85);
+    }
+    table.glow-grid tbody tr:hover td {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: var(--blue-glow);
+    }
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -124,10 +162,10 @@
       </div>
 
       <div id="sec-profiles" class="table-wrap">
-        <table>
+        <table class="glow-grid">
           <thead>
             <tr>
-              <th>Pseudo / E-mail</th>
+              <th>Pseudo</th>
               <th>Ville</th>
               <th>Rôle</th>
               <th>Statut</th>
@@ -140,7 +178,7 @@
       </div>
 
       <div id="sec-bookings" class="table-wrap hidden">
-        <table>
+        <table class="glow-grid">
           <thead>
             <tr>
               <th>Service</th>
@@ -155,7 +193,7 @@
       </div>
 
       <div id="sec-subs" class="table-wrap hidden">
-        <table>
+        <table class="glow-grid">
           <thead>
             <tr>
               <th>Formule</th>
@@ -207,6 +245,15 @@
       return String(v ?? "").replace(/[&<>"']/g, (c) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]));
+    }
+
+    function getPseudo(p) {
+      const val = (p?.display_name || p?.pseudo || p?.username || p?.full_name || "").trim();
+      return val || "—";
+    }
+
+    function getWhatsApp(c) {
+      return (c?.whatsapp || c?.whatsapp_phone || c?.phone || "").trim();
     }
 
     document.querySelectorAll("[data-section]").forEach((btn) => {
@@ -271,15 +318,24 @@
       showNotice("Déconnecté.", "ok");
     });
 
+    async function loadContactsSafe() {
+      const rpcRes = await sb.rpc("admin_list_profile_contacts");
+      if (!rpcRes.error && Array.isArray(rpcRes.data)) {
+        return rpcRes.data;
+      }
+      const fallback = await sb.from("profile_contacts").select("*");
+      return fallback.data || [];
+    }
+
     async function loadAllData() {
       const [
         { data: profiles, error: prErr },
-        { data: contacts },
+        contacts,
         { data: bookings },
         { data: subs }
       ] = await Promise.all([
         sb.rpc("admin_list_profiles"),
-        sb.from("profile_contacts").select("*"),
+        loadContactsSafe(),
         sb.from("bookings").select("*").order("created_at", { ascending: false }),
         sb.from("subscription_requests").select("*").order("created_at", { ascending: false })
       ]);
@@ -291,20 +347,28 @@
         return;
       }
 
-      const contactMap = new Map((contacts || []).map((c) => [c.profile_id, c.whatsapp]));
+      const contactMap = new Map(
+        (contacts || []).map((c) => [c.profile_id || c.id, getWhatsApp(c)])
+      );
 
       document.getElementById("profilesTbody").innerHTML = (profiles || []).map((p) => {
-        const wa = contactMap.get(p.id) || "—";
+        const wa = contactMap.get(p.id) || getWhatsApp(p) || "—";
+        const waHref = wa !== "—" ? `https://wa.me/${esc(wa.replace(/[^\d]/g, ""))}` : "";
+        const waHtml = waHref
+          ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; text-decoration:underline;">${esc(wa)}</a>`
+          : esc(wa);
         return `
           <tr>
-            <td><strong>${esc(p.display_name)}</strong><br /><span class="muted">${esc(p.email)}</span></td>
-            <td>${esc(p.city)}</td>
-            <td>${esc(p.role)}</td>
-            <td>${esc(p.account_status)}</td>
-            <td>${esc(wa)}</td>
+            <td><strong>${esc(getPseudo(p))}</strong></td>
+            <td>${esc(p.city || "—")}</td>
+            <td>${esc(p.role || "—")}</td>
+            <td>${esc(p.account_status || "—")}</td>
+            <td>${waHtml}</td>
             <td>
-              <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${esc(p.id)}','verified')">Vérifier</button>
-              <button type="button" class="btn btn-sm" onclick="setStatus('${esc(p.id)}','pending')">En attente</button>
+              <div class="actions-cell">
+                <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${esc(p.id)}','verified')">Vérifier</button>
+                <button type="button" class="btn btn-sm" onclick="setStatus('${esc(p.id)}','pending')">En attente</button>
+              </div>
             </td>
           </tr>
         `;
