@@ -219,17 +219,15 @@
     });
 
     async function verifyAdminAndOpen(userId) {
-      const { data: prof, error: pErr } = await sb
-        .from("profiles")
-        .select("id, email, role, account_status")
-        .eq("id", userId)
-        .maybeSingle();
+      const { data: rows, error: pErr } = await sb.rpc("get_my_admin_status");
 
       if (pErr) {
         await sb.auth.signOut();
         showNotice(`Erreur lecture profil : ${formatErrorFr(pErr)}`, "err");
         return false;
       }
+
+      const prof = Array.isArray(rows) ? rows[0] : rows;
 
       if (!prof || prof.role !== "admin") {
         await sb.auth.signOut();
