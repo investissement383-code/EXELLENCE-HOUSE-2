@@ -85,7 +85,7 @@
     }
     table.glow-grid {
       width: 100%;
-      min-width: 720px;
+      min-width: 780px;
       border-collapse: collapse;
       border: 2px solid var(--blue-glow);
       font-size: 13px;
@@ -166,8 +166,9 @@
           <thead>
             <tr>
               <th>Pseudo</th>
+              <th>Âge</th>
               <th>Ville</th>
-              <th>Rôle</th>
+              <th>Service</th>
               <th>Statut</th>
               <th>WhatsApp (privé)</th>
               <th>Actions</th>
@@ -249,6 +250,23 @@
 
     function getPseudo(p) {
       const val = (p?.display_name || p?.pseudo || p?.username || p?.full_name || "").trim();
+      return val || "—";
+    }
+
+    function getAge(p) {
+      if (p?.age !== null && p?.age !== undefined && String(p.age).trim() !== "") {
+        return `${p.age} ans`;
+      }
+      const birth = p?.birth_date || p?.date_of_birth;
+      if (!birth) return "—";
+      const d = new Date(birth);
+      if (Number.isNaN(d.getTime())) return "—";
+      const diff = Math.floor((Date.now() - d.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
+      return diff > 0 && diff < 130 ? `${diff} ans` : "—";
+    }
+
+    function getService(p) {
+      const val = (p?.service || p?.service_type || p?.role || "").trim();
       return val || "—";
     }
 
@@ -360,8 +378,9 @@
         return `
           <tr>
             <td><strong>${esc(getPseudo(p))}</strong></td>
+            <td>${esc(getAge(p))}</td>
             <td>${esc(p.city || "—")}</td>
-            <td>${esc(p.role || "—")}</td>
+            <td>${esc(getService(p))}</td>
             <td>${esc(p.account_status || "—")}</td>
             <td>${waHtml}</td>
             <td>
