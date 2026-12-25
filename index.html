@@ -28,6 +28,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x: clip;
     }
 
     .container {
@@ -40,7 +41,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 12px 14px;
       background: var(--surface);
       border-bottom: 2px solid rgba(96, 165, 250, 0.35);
@@ -48,19 +49,21 @@
       position: sticky;
       top: 8px;
       z-index: 20;
+      overflow: hidden;
     }
 
     .brand-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       user-select: none;
+      min-width: 0;
     }
 
     .brand-logo {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
       border: 2px solid var(--blue-bright);
       background: var(--surface-2);
@@ -79,7 +82,7 @@
     }
 
     .brand-title {
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.1;
       font-weight: 900;
       letter-spacing: 0.04em;
@@ -87,7 +90,7 @@
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: #93c5fd;
       margin-top: 3px;
       line-height: 1.25;
@@ -96,20 +99,31 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: flex-end;
+      min-width: 0;
+      max-width: 56%;
     }
 
     .city-select {
-      min-width: 132px;
-      padding: 10px 12px;
+      min-width: 112px;
+      max-width: 100%;
+      padding: 8px 10px;
       border-radius: 12px;
       border: 2px solid var(--blue-bright);
       background: var(--surface-2);
       color: #fff;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
+    }
+
+    #authBadge {
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
     }
 
     nav {
@@ -157,9 +171,10 @@
     }
 
     .btn-sm {
-      padding: 7px 12px;
+      padding: 7px 11px;
       font-size: 12px;
       border-radius: 10px;
+      white-space: nowrap;
     }
 
     .btn.active, .btn-primary {
@@ -312,6 +327,7 @@
       border: 2px solid var(--blue-bright);
       background: var(--surface-2);
       font-size: 13px;
+      word-break: break-word;
     }
 
     .notice.ok { border-color: var(--ok); color: #a7f3d0; }
@@ -339,8 +355,9 @@
 
     @media (max-width: 540px) {
       .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .brand-title { font-size: 15px; }
-      .city-select { min-width: 112px; font-size: 13px; }
+      .brand-title { font-size: 14px; }
+      .city-select { min-width: 98px; font-size: 12px; }
+      #authBadge { max-width: 135px; }
     }
   </style>
 </head>
@@ -597,6 +614,7 @@
     }
 
     function setNotice(el, msg, type = "") {
+      if (!el) return;
       el.textContent = msg;
       el.className = `notice ${type}`.trim();
       el.classList.remove("hidden");
@@ -669,7 +687,10 @@
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
       if (tab === "auth") setAuthMode(authMode || "login");
-      if (tab === "profile") renderMyProfile();
+      if (tab === "profile") {
+        renderMyProfile();
+        syncSession();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -735,8 +756,8 @@
       );
       document.getElementById("modalBody").innerHTML = `
         ${photo ? `<img src="${escapeHtml(photo)}" alt="" style="width:100%;max-height:70vh;object-fit:contain;background:var(--surface);border-radius:12px;border:2px solid var(--blue-bright);margin-bottom:10px;" />` : ""}
-        <h3 style="margin:0 0 6px;color:var(--blue-bright);">${escapeHtml(p.display_name)}</h3>
-        <div class="muted">Ville : ${escapeHtml(p.city || "—")} • Rôle : ${escapeHtml(p.role || "—")} • Statut : ${escapeHtml(p.account_status || "pending")}</div>
+        <h3 style="margin:0 0 6px;color:var(--blue-bright);">${escapeHtml(p.display_name ?? "—")}</h3>
+        <div class="muted">Ville : ${escapeHtml(p.city ?? "—")} • Rôle : ${escapeHtml(p.role ?? "—")} • Statut : ${escapeHtml(p.account_status ?? "pending")}</div>
         <div class="muted" style="margin-top:6px;">WhatsApp : <em>Masqué (réservé à l'administration)</em></div>
         ${isEscort ? `<a class="btn btn-primary" style="width:100%;margin-top:12px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${contactMsg}">Entrer en contact (via Admin)</a>` : ""}
       `;
@@ -753,8 +774,8 @@
         return `
           <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
             ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card-placeholder">EXCELLENCE HOUSE</div>`}
-            <strong>${escapeHtml(p.display_name)}</strong>
-            <div class="muted">${escapeHtml(p.city)} • ${escapeHtml(p.role)}</div>
+            <strong>${escapeHtml(p.display_name ?? "—")}</strong>
+            <div class="muted">${escapeHtml(p.city ?? "—")} • ${escapeHtml(p.role ?? "—")}</div>
           </div>
         `;
       }).join("") || `<div class="muted" style="text-align:center;">Aucun profil inscrit pour le moment.</div>`;
@@ -766,8 +787,8 @@
         return `
           <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
             ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card-placeholder">EXCELLENCE HOUSE</div>`}
-            <strong>${escapeHtml(p.display_name)}</strong>
-            <div class="muted">${escapeHtml(p.city)} • ${escapeHtml(p.role)}</div>
+            <strong>${escapeHtml(p.display_name ?? "—")}</strong>
+            <div class="muted">${escapeHtml(p.city ?? "—")} • ${escapeHtml(p.role ?? "—")}</div>
             <div class="muted">WhatsApp : Masqué</div>
             ${isEscort ? `<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${msg}">Entrer en contact</a>` : ""}
           </div>
@@ -792,11 +813,19 @@
 
     function renderMyProfile() {
       const box = document.getElementById("myProfileContent");
-      if (!currentUser || !currentProfile) {
+      if (!currentUser) {
         box.innerHTML = "Connectez-vous pour voir votre profil.";
         return;
       }
-      const p = currentProfile;
+      const p = currentProfile || {
+        display_name: currentUser.user_metadata?.display_name || currentUser.email,
+        email: currentUser.email,
+        city: currentUser.user_metadata?.city || "—",
+        role: currentUser.user_metadata?.role || "client",
+        account_status: "pending",
+        avatar_path: "",
+        full_photo_path: ""
+      };
       const avatar = publicStorageUrl("avatars", p.avatar_path);
       const full = publicStorageUrl("full-body-photos", p.full_photo_path);
       const isEscort = ESCORT_ROLES.has(p.role);
@@ -805,11 +834,11 @@
         <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;">
           ${avatar ? `<img src="${escapeHtml(avatar)}" alt="Avatar" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-bright);" />` : ""}
           <div style="text-align:left;">
-            <div><strong>Pseudo :</strong> ${escapeHtml(p.display_name)}</div>
+            <div><strong>Pseudo :</strong> ${escapeHtml(p.display_name ?? "—")}</div>
             <div><strong>E-mail :</strong> ${escapeHtml(p.email || currentUser.email)}</div>
-            <div><strong>Ville :</strong> ${escapeHtml(p.city)}</div>
-            <div><strong>Rôle :</strong> ${escapeHtml(p.role)}</div>
-            <div><strong>Statut :</strong> ${escapeHtml(p.account_status)}</div>
+            <div><strong>Ville :</strong> ${escapeHtml(p.city ?? "—")}</div>
+            <div><strong>Rôle :</strong> ${escapeHtml(p.role ?? "—")}</div>
+            <div><strong>Statut :</strong> ${escapeHtml(p.account_status ?? "pending")}</div>
             <div><strong>WhatsApp :</strong> <em>Masqué aux clients (visible par l'admin)</em></div>
           </div>
         </div>
@@ -898,6 +927,7 @@
       });
       if (error) return setNotice(st, error.message, "err");
       setNotice(st, "Connexion réussie.", "ok");
+      await syncSession();
       switchTab("profile");
     });
 
@@ -988,6 +1018,7 @@
       }
 
       setNotice(st, "Inscription réussie et numéro WhatsApp enregistré.", "ok");
+      await syncSession();
       await loadProfiles();
     });
 
@@ -1054,7 +1085,8 @@
     });
 
     async function syncSession() {
-      const { data: { session } } = await sb.auth.getSession();
+      const { data: { session }, error: sErr } = await sb.auth.getSession();
+      if (sErr) console.error("Erreur session:", sErr.message);
       currentUser = session?.user || null;
       const badge = document.getElementById("authBadge");
       const logoutBtn = document.getElementById("logoutBtn");
@@ -1067,7 +1099,12 @@
       }
       badge.textContent = currentUser.email;
       logoutBtn.classList.remove("hidden");
-      const { data } = await sb.from("profiles").select("*").eq("id", currentUser.id).single();
+      const { data, error } = await sb
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+      if (error) console.error("Erreur lecture profil:", error.message);
       currentProfile = data || null;
       renderMyProfile();
     }
