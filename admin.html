@@ -8,18 +8,17 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <style>
     :root {
-      --bg: #070c17;
-      --surface: #0e172a;
-      --surface-2: #16223b;
+      --bg: #050913;
+      --surface: #0b1324;
+      --surface-2: #111d36;
       --blue: #2563eb;
       --blue-bright: #60a5fa;
       --text: #f8fafc;
       --muted: #cbd5e1;
       --ok: #38b778;
       --err: #e05252;
-      --glow: 0 0 18px rgba(96, 165, 250, 0.42);
+      --glow: 0 0 18px rgba(96, 165, 250, 0.35);
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -27,232 +26,158 @@
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 14px 48px;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
-      background: var(--surface);
-      border: 2px solid var(--blue-bright);
-      box-shadow: var(--glow);
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-
-    .brand-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 2px solid var(--blue-bright);
-      background: linear-gradient(145deg, #0b1833, #172d5c);
-      box-shadow: 0 0 14px rgba(96, 165, 250, 0.55);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .brand {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--blue-bright);
-    }
-
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px 14px 48px; }
     .panel {
       background: var(--surface);
       border: 2px solid var(--blue-bright);
       box-shadow: var(--glow);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
       margin-bottom: 16px;
     }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
-
-    .stat {
-      background: var(--surface-2);
-      border: 2px solid var(--blue-bright);
-      border-radius: 12px;
-      padding: 14px;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 52px; height: 52px; border-radius: 14px;
+      border: 2px solid var(--blue-bright); background: var(--surface-2); object-fit: contain;
     }
-
-    .stat-val {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--blue-bright);
-    }
-
     .btn, input, select {
       border: 2px solid var(--blue-bright);
       background: var(--surface-2);
       color: var(--text);
-      border-radius: 10px;
-      padding: 9px 12px;
+      border-radius: 12px;
+      padding: 10px 14px;
       font-size: 14px;
     }
-
-    .btn {
-      cursor: pointer;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border-color: #93c5fd;
-      color: #fff;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 2px solid var(--blue-bright);
-      border-radius: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 780px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(96, 165, 250, 0.25);
-      text-align: left;
-      font-size: 13px;
-    }
-
-    th {
-      background: var(--surface-2);
-      color: var(--blue-bright);
-    }
-
-    .muted { color: var(--muted); font-size: 13px; }
+    .btn { cursor: pointer; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #93c5fd; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 13px; color: var(--muted); }
     .notice {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 2px solid var(--blue-bright);
-      background: var(--surface-2);
-      font-size: 13px;
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      border: 2px solid var(--blue-bright); background: var(--surface-2); font-size: 13px;
     }
-    .notice.err { border-color: var(--err); color: #fecaca; }
     .notice.ok { border-color: var(--ok); color: #a7f3d0; }
+    .notice.err { border-color: var(--err); color: #fecaca; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid rgba(96,165,250,0.22); padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { color: #93c5fd; }
+    .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="brand-wrap">
-        <span class="brand-logo"><img src="logo.svg" alt="Logo EXCELLENCE HOUSE" /></span>
-        <span class="brand">ADMIN — EXCELLENCE HOUSE</span>
+    <div class="panel top-bar">
+      <div class="brand">
+        <img src="logo.svg" alt="Logo EXCELLENCE HOUSE" />
+        <div>
+          <strong>ADMIN — EXCELLENCE HOUSE</strong>
+          <div class="muted">Parakou, Bénin • Gestion Supabase</div>
+        </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a href="index.html" class="btn">Retour au site</a>
-        <button type="button" id="logoutBtn" class="btn hidden">Déconnexion</button>
+        <a class="btn" href="index.html">Retour au site</a>
+        <button type="button" id="adminLogoutBtn" class="btn hidden">Déconnexion</button>
       </div>
-    </header>
+    </div>
 
-    <!-- CONNEXION ADMIN -->
-    <section id="adminLoginSection" class="panel" style="max-width:460px; margin:24px auto;">
-      <h2 style="margin:0 0 12px; color:var(--blue-bright);">Connexion Administrateur</h2>
+    <div id="loginCard" class="panel" style="max-width:480px; margin:0 auto 16px;">
+      <h2 style="margin:0 0 12px;">Connexion Administrateur</h2>
       <form id="adminLoginForm">
-        <div style="margin-bottom:10px;"><input id="adminEmail" type="email" required placeholder="E-mail admin" style="width:100%;" /></div>
-        <div style="margin-bottom:12px;"><input id="adminPassword" type="password" required placeholder="Mot de passe" style="width:100%;" /></div>
+        <div class="field">
+          <label>E-mail administrateur</label>
+          <input id="adminEmail" type="email" value="partnersservices2@gmail.com" required />
+        </div>
+        <div class="field">
+          <label>Mot de passe</label>
+          <input id="adminPassword" type="password" required />
+        </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Accéder au tableau de bord</button>
-        <div id="adminLoginStatus" class="notice hidden"></div>
+        <div id="loginNotice" class="notice hidden"></div>
       </form>
-    </section>
+    </div>
 
-    <!-- TABLEAU DE BORD -->
-    <section id="adminDashboard" class="hidden">
-      <div class="stats">
-        <div class="stat"><div class="muted">Profils</div><div id="statProfiles" class="stat-val">0</div></div>
-        <div class="stat"><div class="muted">Réservations</div><div id="statBookings" class="stat-val">0</div></div>
-        <div class="stat"><div class="muted">Abonnements</div><div id="statSubs" class="stat-val">0</div></div>
+    <div id="dashboardCard" class="panel hidden">
+      <div class="tabs">
+        <button type="button" class="btn btn-primary" data-section="profiles">Profils &amp; WhatsApp</button>
+        <button type="button" class="btn" data-section="bookings">Réservations</button>
+        <button type="button" class="btn" data-section="subs">Abonnements</button>
       </div>
 
-      <div class="panel">
-        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Membres &amp; Contacts WhatsApp (Privé Admin)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Pseudo</th>
-                <th>Ville</th>
-                <th>Rôle</th>
-                <th>Statut</th>
-                <th>WhatsApp</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="profilesTbody"></tbody>
-          </table>
-        </div>
+      <div id="sec-profiles" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pseudo / E-mail</th>
+              <th>Ville</th>
+              <th>Rôle</th>
+              <th>Statut</th>
+              <th>WhatsApp (privé)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="profilesTbody"></tbody>
+        </table>
       </div>
 
-      <div class="panel">
-        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Réservations</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Service</th><th>Date</th><th>Heure</th><th>Statut</th><th>Note</th><th>Action</th></tr>
-            </thead>
-            <tbody id="bookingsTbody"></tbody>
-          </table>
-        </div>
+      <div id="sec-bookings" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Date / Heure</th>
+              <th>Client</th>
+              <th>Statut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTbody"></tbody>
+        </table>
       </div>
 
-      <div class="panel">
-        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Demandes d'abonnements MoMo</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Formule</th><th>Montant</th><th>MoMo</th><th>Référence</th><th>Statut</th><th>Action</th></tr>
-            </thead>
-            <tbody id="subsTbody"></tbody>
-          </table>
-        </div>
+      <div id="sec-subs" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Formule</th>
+              <th>Montant</th>
+              <th>MoMo / Réf</th>
+              <th>Statut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="subsTbody"></tbody>
+        </table>
       </div>
-    </section>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const SUPABASE_URL = "https://zttelfvmhqieyqbsmsdm.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_qlEOMi1prNyZdeqMY6ghAg_Cy0y7KQw";
+    const SUPABASE_URL = "https://viphrjwpteqwicwkjpgj.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_vhW37qVfcwtMNzBUab4gdg_9vI7WJKC";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const loginCard = document.getElementById("loginCard");
+    const dashboardCard = document.getElementById("dashboardCard");
+    const loginNotice = document.getElementById("loginNotice");
+    const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+
+    function showNotice(msg, type = "") {
+      loginNotice.textContent = msg;
+      loginNotice.className = `notice ${type}`.trim();
+      loginNotice.classList.remove("hidden");
+    }
 
     function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, (c) => ({
@@ -260,129 +185,105 @@
       }[c]));
     }
 
-    function showLoginNotice(msg, type = "err") {
-      const el = document.getElementById("adminLoginStatus");
-      el.textContent = msg;
-      el.className = `notice ${type}`;
-      el.classList.remove("hidden");
-    }
+    document.querySelectorAll("[data-section]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-section]").forEach((b) => b.classList.toggle("btn-primary", b === btn));
+        ["profiles", "bookings", "subs"].forEach((s) => {
+          document.getElementById(`sec-${s}`).classList.toggle("hidden", s !== btn.dataset.section);
+        });
+      });
+    });
 
     document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const { error } = await sb.auth.signInWithPassword({
-        email: document.getElementById("adminEmail").value.trim(),
-        password: document.getElementById("adminPassword").value
-      });
-      if (error) return showLoginNotice(error.message, "err");
-      await checkAdminAndLoad();
-    });
+      showNotice("Connexion en cours...");
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await sb.auth.signOut();
-      document.getElementById("adminDashboard").classList.add("hidden");
-      document.getElementById("adminLoginSection").classList.remove("hidden");
-      document.getElementById("logoutBtn").classList.add("hidden");
-    });
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return showNotice(error.message, "err");
 
-    async function checkAdminAndLoad() {
-      const { data: { session } } = await sb.auth.getSession();
-      const user = session?.user;
-      if (!user) return;
+      const { data: prof, error: pErr } = await sb
+        .from("profiles")
+        .select("role, account_status")
+        .eq("id", data.user.id)
+        .single();
 
-      const { data: me } = await sb.from("profiles").select("role").eq("id", user.id).single();
-      if (me?.role !== "admin") {
-        showLoginNotice("Accès refusé : ce compte n'a pas le rôle admin.", "err");
-        return;
+      if (pErr || prof?.role !== "admin") {
+        await sb.auth.signOut();
+        return showNotice("Accès refusé : ce compte n'a pas le rôle admin.", "err");
       }
 
-      document.getElementById("adminLoginSection").classList.add("hidden");
-      document.getElementById("adminDashboard").classList.remove("hidden");
-      document.getElementById("logoutBtn").classList.remove("hidden");
+      loginCard.classList.add("hidden");
+      dashboardCard.classList.remove("hidden");
+      adminLogoutBtn.classList.remove("hidden");
+      await loadAllData();
+    });
 
-      const [profRes, bookRes, subRes, waRes] = await Promise.all([
+    adminLogoutBtn.addEventListener("click", async () => {
+      await sb.auth.signOut();
+      dashboardCard.classList.add("hidden");
+      adminLogoutBtn.classList.add("hidden");
+      loginCard.classList.remove("hidden");
+    });
+
+    async function loadAllData() {
+      const [{ data: profiles }, { data: contacts }, { data: bookings }, { data: subs }] = await Promise.all([
         sb.from("profiles").select("*").order("created_at", { ascending: false }),
+        sb.from("profile_contacts").select("*"),
         sb.from("bookings").select("*").order("created_at", { ascending: false }),
-        sb.from("subscription_requests").select("*").order("created_at", { ascending: false }),
-        sb.from("profile_contacts").select("profile_id, whatsapp_phone")
+        sb.from("subscription_requests").select("*").order("created_at", { ascending: false })
       ]);
 
-      const profiles = profRes.data || [];
-      const bookings = bookRes.data || [];
-      const subs = subRes.data || [];
-      const waMap = new Map((waRes.data || []).map((r) => [r.profile_id, r.whatsapp_phone]));
+      const contactMap = new Map((contacts || []).map((c) => [c.profile_id, c.whatsapp]));
 
-      document.getElementById("statProfiles").textContent = profiles.length;
-      document.getElementById("statBookings").textContent = bookings.length;
-      document.getElementById("statSubs").textContent = subs.length;
-
-      document.getElementById("profilesTbody").innerHTML = profiles.map((p) => {
-        const wa = waMap.get(p.id) || "—";
-        const digits = wa.replace(/\D/g, "");
+      document.getElementById("profilesTbody").innerHTML = (profiles || []).map((p) => {
+        const wa = contactMap.get(p.id) || "—";
         return `
           <tr>
-            <td>${esc(p.display_name)}</td>
+            <td><strong>${esc(p.display_name)}</strong><br /><span class="muted">${esc(p.email)}</span></td>
             <td>${esc(p.city)}</td>
             <td>${esc(p.role)}</td>
+            <td>${esc(p.account_status)}</td>
+            <td>${esc(wa)}</td>
             <td>
-              <select data-p-status="${esc(p.id)}">
-                <option value="pending" ${p.account_status === "pending" ? "selected" : ""}>pending</option>
-                <option value="verified" ${p.account_status === "verified" ? "selected" : ""}>verified</option>
-                <option value="suspended" ${p.account_status === "suspended" ? "selected" : ""}>suspended</option>
-              </select>
+              <button type="button" class="btn btn-sm btn-primary" onclick="setStatus('${esc(p.id)}','verified')">Vérifier</button>
+              <button type="button" class="btn btn-sm" onclick="setStatus('${esc(p.id)}','pending')">En attente</button>
             </td>
-            <td>${digits ? `<a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/${digits}">${esc(wa)}</a>` : "—"}</td>
-            <td><button type="button" class="btn btn-primary" data-save-p="${esc(p.id)}">Valider</button></td>
           </tr>
         `;
       }).join("");
 
-      document.querySelectorAll("[data-save-p]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.dataset.saveP;
-          const status = document.querySelector(`[data-p-status="${id}"]`).value;
-          await sb.from("profiles").update({ account_status: status }).eq("id", id);
-          checkAdminAndLoad();
-        });
-      });
-
-      document.getElementById("bookingsTbody").innerHTML = bookings.map((b) => `
+      document.getElementById("bookingsTbody").innerHTML = (bookings || []).map((b) => `
         <tr>
           <td>${esc(b.service_type)}</td>
-          <td>${esc(b.booking_date)}</td>
-          <td>${esc(b.time_slot)}</td>
-          <td>${esc(b.status)}</td>
-          <td>${esc(b.notes || "—")}</td>
-          <td><button type="button" class="btn btn-primary" data-book-ok="${esc(b.id)}">Confirmer</button></td>
+          <td>${esc(b.booking_date)} ${esc(b.time_slot)}</td>
+          <td>${esc(b.client_id)}</td>
+          <td>${esc(b.status || "pending")}</td>
+          <td><button type="button" class="btn btn-sm btn-primary" onclick="updateRow('bookings','${esc(b.id)}','confirmed')">Confirmer</button></td>
         </tr>
       `).join("");
 
-      document.querySelectorAll("[data-book-ok]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await sb.from("bookings").update({ status: "confirmed" }).eq("id", btn.dataset.bookOk);
-          checkAdminAndLoad();
-        });
-      });
-
-      document.getElementById("subsTbody").innerHTML = subs.map((s) => `
+      document.getElementById("subsTbody").innerHTML = (subs || []).map((s) => `
         <tr>
           <td>${esc(s.plan_type)}</td>
           <td>${esc(s.amount_fcfa)} FCFA</td>
-          <td>${esc(s.momo_phone)}</td>
-          <td>${esc(s.payment_reference)}</td>
-          <td>${esc(s.status)}</td>
-          <td><button type="button" class="btn btn-primary" data-sub-ok="${esc(s.id)}">Activer</button></td>
+          <td>${esc(s.momo_phone)} / ${esc(s.payment_reference)}</td>
+          <td>${esc(s.status || "pending")}</td>
+          <td><button type="button" class="btn btn-sm btn-primary" onclick="updateRow('subscription_requests','${esc(s.id)}','approved')">Approuver</button></td>
         </tr>
       `).join("");
-
-      document.querySelectorAll("[data-sub-ok]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await sb.from("subscription_requests").update({ status: "approved" }).eq("id", btn.dataset.subOk);
-          checkAdminAndLoad();
-        });
-      });
     }
 
-    checkAdminAndLoad();
+    window.setStatus = async (id, account_status) => {
+      await sb.from("profiles").update({ account_status }).eq("id", id);
+      await loadAllData();
+    };
+
+    window.updateRow = async (table, id, status) => {
+      await sb.from(table).update({ status }).eq("id", id);
+      await loadAllData();
+    };
   </script>
 </body>
 </html>
