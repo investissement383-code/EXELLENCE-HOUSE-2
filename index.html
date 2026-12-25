@@ -594,7 +594,7 @@
         <form id="resetForm" class="hidden">
           <div class="field"><label>E-mail du compte</label><input id="resetEmail" type="email" required /></div>
           <button type="button" id="sendOtpBtn" class="btn" style="width:100%; margin-bottom:12px;">Envoyer le code OTP par e-mail</button>
-          <div class="field"><label>Code OTP à 6 chiffres</label><input id="resetOtp" type="text" maxlength="6" pattern="\d{6}" placeholder="123456" /></div>
+          <div class="field"><label>Code OTP à 8 chiffres</label><input id="resetOtp" type="text" maxlength="8" pattern="\d{8}" placeholder="12345678" /></div>
           <div class="field">
             <label>Nouveau mot de passe (min. 8 caractères, lettres + chiffres)</label>
             <div class="pw-row">
@@ -1251,7 +1251,7 @@
       const email = document.getElementById("resetEmail").value.trim();
       const token = document.getElementById("resetOtp").value.trim();
       const password = document.getElementById("resetNewPassword").value;
-      if (!/^\d{6}$/.test(token)) return setNotice(st, "Entrez un code OTP à 6 chiffres.", "err");
+      if (!/^\d{8}$/.test(token)) return setNotice(st, "Entrez un code OTP à 8 chiffres.", "err");
       if (!isValidPassword(password)) return setNotice(st, "Nouveau mot de passe : min. 8 caractères avec lettres et chiffres.", "err");
 
       const { error: vErr } = await sb.auth.verifyOtp({ email, token, type: "recovery" });
