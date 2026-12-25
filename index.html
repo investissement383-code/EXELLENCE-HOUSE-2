@@ -321,12 +321,26 @@
       flex-direction: column;
       gap: 6px;
       margin-bottom: 12px;
+      min-width: 0;
     }
 
     .field label { font-size: 13px; color: var(--muted); }
     .pw-row { display: flex; gap: 8px; }
     .pw-row input { flex: 1; }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    #bookingForm .field {
+      min-width: 0;
+    }
+
+    #bookingForm input[type="date"],
+    #bookingForm input[type="time"] {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
+      scroll-margin-bottom: 120px;
+    }
 
     .notice {
       margin-top: 10px;
@@ -1285,12 +1299,45 @@
       });
     }
 
+    function purgeNetlifyOverlays(root = document) {
+      const candidates = root.querySelectorAll("*");
+      for (const el of candidates) {
+        if (el.shadowRoot) {
+          purgeNetlifyOverlays(el.shadowRoot);
+        }
+        if (el.closest && el.closest(".container, .modal")) continue;
+
+        const style = getComputedStyle(el);
+        const isFloatingBottom =
+          (style.position === "fixed" || style.position === "sticky") &&
+          Number.parseFloat(style.bottom) >= 0 &&
+          el.offsetHeight > 0 &&
+          el.offsetHeight < 140;
+
+        const text = (el.textContent || "").toLowerCase();
+        const attrBlob = `${el.id || ""} ${el.className || ""}`.toLowerCase();
+        const looksLikeNetlifyBadge =
+          text.includes("powered by netlify") ||
+          attrBlob.includes("netlify-badge") ||
+          attrBlob.includes("netlify_badge");
+
+        if (isFloatingBottom && looksLikeNetlifyBadge) {
+          el.style.setProperty("display", "none", "important");
+          el.style.setProperty("visibility", "hidden", "important");
+          el.style.setProperty("opacity", "0", "important");
+          el.remove();
+        }
+      }
+    }
+
     sb.auth.onAuthStateChange(syncSession);
     syncSession();
     loadProfiles();
     hideExternalBadges();
+    purgeNetlifyOverlays();
     const badgeObserver = new MutationObserver(hideExternalBadges);
     badgeObserver.observe(document.body, { childList: true, subtree: true });
+    setInterval(() => purgeNetlifyOverlays(), 1500);
   </script>
 </body>
 </html>
