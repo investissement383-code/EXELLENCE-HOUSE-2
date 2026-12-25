@@ -361,6 +361,17 @@
 
     .hidden { display: none !important; }
 
+    [class*="netlify-badge"],
+    [id*="netlify-badge"],
+    a[href*="netlify.com"][style*="position: fixed"],
+    a[href*="netlify.com"][style*="position:fixed"],
+    div[style*="Powered by Netlify"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
     @media (max-width: 540px) {
       .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .brand-title { font-size: 14px; }
@@ -573,8 +584,53 @@
     <section id="tab-legal" class="hidden">
       <div class="panel">
         <h2 class="section-heading">Conditions Générales d'Utilisation (CGU)</h2>
-        <p class="muted"><strong>Adresse officielle :</strong> Bénin, département du Borgou, commune de Parakou.</p>
-        <p class="muted">L'accès à la plateforme est réservé aux personnes majeures (18+ ans). Les demandes de réservation sont transmises à l'administration sur WhatsApp, et les numéros WhatsApp des membres restent isolés dans <code>profile_contacts</code>.</p>
+        <p class="muted" style="text-align:center;">Dernière mise à jour : décembre 2026 • <strong>EXCELLENCE HOUSE</strong> — Bénin, département du Borgou, commune de Parakou.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 1 — Objet et périmètre</h3>
+        <p class="muted">EXCELLENCE HOUSE est une plateforme web/PWA de mise en relation et de gestion de demandes pour des prestations de résidence, salon, conciergerie (appartements meublés, tables de boissons, massages) et profils inscrits (Escorte Girl, Bizzi Girl, Escorte Homme).</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 2 — Accès et majorité légale (18+)</h3>
+        <p class="muted">L'inscription et l'utilisation du service sont strictement réservées aux personnes majeures (18 ans et plus). Toute fausse déclaration d'âge entraîne la suspension immédiate du compte.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 3 — Comptes, rôles et vérification</h3>
+        <p class="muted">Chaque membre renseigne un pseudo, une ville, un rôle et des médias conformes (photo de profil obligatoire ; photo complète requise pour les rôles Escorte &amp; Bizzi Girl). Les comptes démarrent en statut <code>pending</code> jusqu'à vérification par l'administration.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 4 — Réservations et coordination WhatsApp</h3>
+        <p class="muted">Les demandes enregistrées dans <code>bookings</code> sont transmises à l'administration via WhatsApp (<code>+229 01 66 43 45 49</code>). La disponibilité finale, les tarifs et les modalités d'accueil restent soumis à confirmation administrative.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 5 — Abonnements et paiements Mobile Money</h3>
+        <p class="muted">Les formules d'abonnement (hebdomadaire, quinzaine, mensuel, annuel) sont réglées via Mobile Money vers le numéro administratif (<code>01 66 43 45 49</code>) et enregistrées avec leur référence dans <code>subscription_requests</code>. L'activation dépend de la validation de la transaction.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 6 — Règles de conduite et modération</h3>
+        <p class="muted">Sont interdits : l'usurpation d'identité, les photos non consenties ou illégales, le harcèlement, le contournement malveillant des contrôles d'accès et toute activité illicite. L'administration peut masquer, suspendre ou supprimer un profil.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 7 — Responsabilité et droit applicable</h3>
+        <p class="muted">EXCELLENCE HOUSE agit comme support technique d'organisation et de mise en relation encadrée. En cas de litige, le droit applicable est celui de la République du Bénin, sous réserve des dispositions impératives.</p>
+      </div>
+
+      <div class="panel">
+        <h2 class="section-heading">Politique de Confidentialité</h2>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 1 — Données collectées</h3>
+        <p class="muted">Lors de l'inscription et de l'utilisation : identifiants d'authentification (e-mail géré par Supabase Auth), pseudo, date de naissance/âge, ville, rôle, photos (<code>avatars</code> et <code>full-body-photos</code>), historiques de réservation (<code>bookings</code>) et références d'abonnement (<code>subscription_requests</code>).</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 2 — Isolement du numéro WhatsApp</h3>
+        <p class="muted">Les numéros WhatsApp privés des membres sont isolés dans <code>profile_contacts</code> (et/ou via RPC dédiée). Ils sont masqués aux autres clients dans l'interface publique et réservés à la coordination administrative.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 3 — Finalités du traitement</h3>
+        <p class="muted">Les données servent à : authentifier les comptes, afficher les profils vérifiés, traiter les réservations et abonnements, prévenir la fraude et assurer le support.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 4 — Sécurité, RLS et sous-traitants</h3>
+        <p class="muted">L'accès aux tables et buckets est encadré par Row Level Security (RLS) et des politiques par rôle. L'hébergement et l'infrastructure technique reposent sur Supabase (base/auth/stockage), Netlify (diffusion web/PWA) et WhatsApp pour les échanges initiés par l'utilisateur.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 5 — Conservation des données</h3>
+        <p class="muted">Les données de compte et médias sont conservées tant que le compte est actif ou nécessaire aux obligations de suivi/comptabilité liées aux abonnements, puis archivées ou supprimées après clôture.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 6 — Vos droits (accès, rectification, suppression)</h3>
+        <p class="muted">Vous pouvez mettre à jour vos photos depuis l'onglet <strong>Membre</strong> et demander la correction ou la suppression de votre compte/données auprès de l'administration via WhatsApp (<code>+229 01 66 43 45 49</code>).</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 7 — Cookies, cache PWA et mises à jour</h3>
+        <p class="muted">La PWA utilise le stockage local du navigateur et un Service Worker (<code>sw.js</code>) pour la session et la rapidité d'affichage. Toute modification substantielle de cette politique est publiée sur cette page.</p>
       </div>
     </section>
   </div>
@@ -745,10 +801,10 @@
       }
       if (deferredPrompt) {
         btn?.classList.remove("hidden");
-        if (homeBtn) homeBtn.textContent = "Installer l'application maintenant";
+        if (homeBtn) homeBtn.textContent = "Installer l'application";
       } else if (isIosSafari) {
         btn?.classList.remove("hidden");
-        if (homeBtn) homeBtn.textContent = "Installer sur iPhone (Partager → Écran d'accueil)";
+        if (homeBtn) homeBtn.textContent = "Installer sur iPhone";
       }
     }
 
@@ -776,13 +832,23 @@
     async function triggerInstall() {
       if (isStandalone) return;
       if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
         if (choice.outcome === "accepted") {
-          deferredPrompt = null;
+          isStandalone = true;
         }
         refreshInstallUi();
         return;
+      }
+      if (!isIosSafari && "getInstalledRelatedApps" in navigator) {
+        const related = await navigator.getInstalledRelatedApps().catch(() => []);
+        if (related.length > 0) {
+          isStandalone = true;
+          refreshInstallUi();
+          return;
+        }
       }
       openInstallGuideModal();
     }
@@ -1208,9 +1274,23 @@
       renderMyProfile();
     }
 
+    function hideExternalBadges() {
+      document.querySelectorAll("a, div, button").forEach((el) => {
+        if (el.closest(".container, .modal")) return;
+        const txt = (el.textContent || "").trim();
+        const pos = getComputedStyle(el).position;
+        if (txt === "Powered by Netlify" && (pos === "fixed" || pos === "sticky")) {
+          el.remove();
+        }
+      });
+    }
+
     sb.auth.onAuthStateChange(syncSession);
     syncSession();
     loadProfiles();
+    hideExternalBadges();
+    const badgeObserver = new MutationObserver(hideExternalBadges);
+    badgeObserver.observe(document.body, { childList: true, subtree: true });
   </script>
 </body>
 </html>
