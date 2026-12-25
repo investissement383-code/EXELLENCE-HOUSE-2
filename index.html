@@ -509,10 +509,10 @@
           <div class="field">
             <label>Formule d'abonnement</label>
             <select id="subPlan" required>
-              <option value="hebdomadaire">Hebdomadaire — 3 500 FCFA</option>
-              <option value="quinzaine">Quinzaine — 6 000 FCFA</option>
-              <option value="mensuel">Mensuel — 9 000 FCFA</option>
-              <option value="annuel">Annuel — 80 000 FCFA</option>
+              <option value="hebdomadaire">Hebdomadaire — 5 000 FCFA</option>
+              <option value="quinzaine">Quinzaine — 9 000 FCFA</option>
+              <option value="mensuel">Mensuel — 15 000 FCFA</option>
+              <option value="annuel">Annuel — 120 000 FCFA</option>
             </select>
           </div>
           <div class="field"><label>Numéro MoMo utilisé</label><input id="subMomo" type="tel" required placeholder="01XXXXXXXX" /></div>
@@ -630,7 +630,7 @@
         <p class="muted">Toute demande de mise en relation directe avec un profil via l'administration est soumise à des frais de mise en contact de <strong>1 000 FCFA</strong>, à régler via Mobile Money vers le numéro administratif (<code>01 66 43 45 49</code>) avant confirmation.</p>
 
         <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 6 — Abonnements et paiements Mobile Money</h3>
-        <p class="muted">Les formules d'abonnement (hebdomadaire : 3 500 FCFA, quinzaine : 6 000 FCFA, mensuel : 9 000 FCFA, annuel : 80 000 FCFA) sont réglées via Mobile Money vers le numéro administratif (<code>01 66 43 45 49</code>) et enregistrées avec leur référence dans <code>subscription_requests</code>. L'activation dépend de la validation de la transaction.</p>
+        <p class="muted">Les formules d'abonnement (hebdomadaire : 5 000 FCFA, quinzaine : 9 000 FCFA, mensuel : 15 000 FCFA, annuel : 120 000 FCFA) sont réglées via Mobile Money vers le numéro administratif (<code>01 66 43 45 49</code>) et enregistrées avec leur référence dans <code>subscription_requests</code>. L'activation dépend de la validation de la transaction.</p>
 
         <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 7 — Règles de conduite et modération</h3>
         <p class="muted">Sont interdits : l'usurpation d'identité, les photos non consenties ou illégales, le harcèlement, le contournement malveillant des contrôles d'accès et toute activité illicite. L'administration peut masquer, suspendre ou supprimer un profil.</p>
@@ -775,7 +775,6 @@
       renderProfileGrids();
     });
 
-    // Sélecteur d'heure/minutes sans coupure sur Android
     const bookingHourSelect = document.getElementById("bookingHour");
     const bookingMinuteSelect = document.getElementById("bookingMinute");
     const bookingTimeHidden = document.getElementById("bookingTime");
@@ -1289,7 +1288,7 @@
       const st = document.getElementById("subStatus");
       if (!currentUser) return setNotice(st, "Connectez-vous pour demander un abonnement.", "err");
       const plan = document.getElementById("subPlan").value;
-      const prices = { hebdomadaire: 3500, quinzaine: 6000, mensuel: 9000, annuel: 80000 };
+      const prices = { hebdomadaire: 5000, quinzaine: 9000, mensuel: 15000, annuel: 120000 };
       const momo = document.getElementById("subMomo").value.trim();
       const ref = document.getElementById("subRef").value.trim();
 
