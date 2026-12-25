@@ -444,7 +444,7 @@
         <div id="heroLocationBadge" class="hero-pill">Bénin • Département du Borgou • Commune de Parakou</div>
         <h1 class="hero-title">L'expérience <span>EXCELLENCE HOUSE</span> à <span id="heroCityName">Parakou</span></h1>
         <p class="hero-desc">
-          Réservez vos appartements meublés, tables de boissons, massages et accédez aux profils Escortes &amp; Bizzi Girls avec mise en relation directe avec l'administrateur.
+          Réservez vos appartements meublés, tables de boissons, massages et accédez aux profils Escortes &amp; Bizzi Girls avec mise en relation directe avec l'administrateur (frais de mise en contact : 1 000 FCFA).
         </p>
         <div class="hero-actions">
           <div class="hero-row-2">
@@ -527,7 +527,7 @@
     <section id="tab-members" class="hidden">
       <div class="panel">
         <h2 class="section-heading">Tous les Profils &amp; Membres</h2>
-        <p class="muted" style="text-align:center;">Le numéro WhatsApp est masqué pour les clients et visible uniquement par l'administrateur.</p>
+        <p class="muted" style="text-align:center;">Frais de mise en contact : <strong>1 000 FCFA</strong>. Le numéro WhatsApp est masqué pour les clients et visible uniquement par l'administrateur.</p>
         <div id="membersGrid" class="grid"></div>
       </div>
     </section>
@@ -626,13 +626,16 @@
         <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 4 — Réservations et coordination WhatsApp</h3>
         <p class="muted">Les demandes enregistrées dans <code>bookings</code> sont transmises à l'administration via WhatsApp (<code>+229 01 66 43 45 49</code>). La disponibilité finale, les tarifs et les modalités d'accueil restent soumis à confirmation administrative.</p>
 
-        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 5 — Abonnements et paiements Mobile Money</h3>
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 5 — Frais de mise en contact</h3>
+        <p class="muted">Toute demande de mise en relation directe avec un profil via l'administration est soumise à des frais de mise en contact de <strong>1 000 FCFA</strong>, à régler via Mobile Money vers le numéro administratif (<code>01 66 43 45 49</code>) avant confirmation.</p>
+
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 6 — Abonnements et paiements Mobile Money</h3>
         <p class="muted">Les formules d'abonnement (hebdomadaire : 3 500 FCFA, quinzaine : 6 000 FCFA, mensuel : 9 000 FCFA, annuel : 80 000 FCFA) sont réglées via Mobile Money vers le numéro administratif (<code>01 66 43 45 49</code>) et enregistrées avec leur référence dans <code>subscription_requests</code>. L'activation dépend de la validation de la transaction.</p>
 
-        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 6 — Règles de conduite et modération</h3>
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 7 — Règles de conduite et modération</h3>
         <p class="muted">Sont interdits : l'usurpation d'identité, les photos non consenties ou illégales, le harcèlement, le contournement malveillant des contrôles d'accès et toute activité illicite. L'administration peut masquer, suspendre ou supprimer un profil.</p>
 
-        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 7 — Responsabilité et droit applicable</h3>
+        <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 8 — Responsabilité et droit applicable</h3>
         <p class="muted">EXCELLENCE HOUSE agit comme support technique d'organisation et de mise en relation encadrée. En cas de litige, le droit applicable est celui de la République du Bénin, sous réserve des dispositions impératives.</p>
       </div>
 
@@ -676,6 +679,7 @@
     const SUPABASE_URL = "https://viphrjwpteqwicwkjpgj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_vhW37qVfcwtMNzBUab4gdg_9vI7WJKC";
     const ADMIN_WHATSAPP = "2290166434549";
+    const CONTACT_FEE_FCFA = 1000;
     const ADMIN_URL = "admin.html";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -721,6 +725,12 @@
       if (!currentUser) return "Invité";
       const pseudo = (currentProfile?.display_name || currentUser.user_metadata?.display_name || "").trim();
       return pseudo || "Membre";
+    }
+
+    function buildContactMessage(p) {
+      return encodeURIComponent(
+        `Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le profil : ${p.display_name || "—"} (${p.role || "membre"}, ${p.city || "—"}). Frais de mise en contact : ${CONTACT_FEE_FCFA} FCFA.`
+      );
     }
 
     function computeAge(dateStr) {
@@ -922,15 +932,14 @@
       const isEscort = ESCORT_ROLES.has(p.role);
       const photo = (isEscort ? publicStorageUrl("full-body-photos", p.full_photo_path) : "")
         || publicStorageUrl("avatars", p.avatar_path);
-      const contactMsg = encodeURIComponent(
-        `Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le profil : ${p.display_name || "—"} (${p.role || "membre"}, ${p.city || "—"}).`
-      );
+      const contactMsg = buildContactMessage(p);
       document.getElementById("modalBody").innerHTML = `
         ${photo ? `<img src="${escapeHtml(photo)}" alt="" style="width:100%;max-height:70vh;object-fit:contain;background:var(--surface);border-radius:12px;border:2px solid var(--blue-bright);margin-bottom:10px;" />` : ""}
         <h3 style="margin:0 0 6px;color:var(--blue-bright);">${escapeHtml(p.display_name ?? "—")}</h3>
         <div class="muted">Ville : ${escapeHtml(p.city ?? "—")} • Rôle : ${escapeHtml(p.role ?? "—")} • Statut : ${escapeHtml(p.account_status ?? "pending")}</div>
-        <div class="muted" style="margin-top:6px;">WhatsApp : <em>Masqué (réservé à l'administration)</em></div>
-        <a class="btn btn-primary" style="width:100%;margin-top:12px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${contactMsg}">Entrer en contact (via Admin)</a>
+        <div class="muted" style="margin-top:6px;">Frais de mise en contact : <strong>${CONTACT_FEE_FCFA} FCFA</strong></div>
+        <div class="muted" style="margin-top:4px;">WhatsApp : <em>Masqué (réservé à l'administration)</em></div>
+        <a class="btn btn-primary" style="width:100%;margin-top:12px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${contactMsg}">Entrer en contact (${CONTACT_FEE_FCFA} FCFA)</a>
       `;
       document.getElementById("profileModal").classList.remove("hidden");
     }
@@ -942,12 +951,13 @@
       const girls = filtered.filter((p) => GIRL_ROLES.has(p.role));
       document.getElementById("homeGirlsGrid").innerHTML = (girls.length ? girls : filtered).map((p) => {
         const img = publicStorageUrl("full-body-photos", p.full_photo_path) || publicStorageUrl("avatars", p.avatar_path);
-        const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name || "—"} (${p.role || "membre"}, ${p.city || "—"}).`);
+        const msg = buildContactMessage(p);
         return `
           <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
             ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card-placeholder">EXCELLENCE HOUSE</div>`}
             <strong>${escapeHtml(p.display_name ?? "—")}</strong>
             <div class="muted">${escapeHtml(p.city ?? "—")} • ${escapeHtml(p.role ?? "—")}</div>
+            <div class="muted">Mise en contact : ${CONTACT_FEE_FCFA} FCFA</div>
             <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${msg}">Entrer en contact</a>
           </div>
         `;
@@ -955,13 +965,13 @@
 
       document.getElementById("membersGrid").innerHTML = filtered.map((p) => {
         const img = publicStorageUrl("avatars", p.avatar_path) || publicStorageUrl("full-body-photos", p.full_photo_path);
-        const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name || "—"} (${p.role || "membre"}, ${p.city || "—"}).`);
+        const msg = buildContactMessage(p);
         return `
           <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
             ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card-placeholder">EXCELLENCE HOUSE</div>`}
             <strong>${escapeHtml(p.display_name ?? "—")}</strong>
             <div class="muted">${escapeHtml(p.city ?? "—")} • ${escapeHtml(p.role ?? "—")}</div>
-            <div class="muted">WhatsApp : Masqué</div>
+            <div class="muted">Mise en contact : ${CONTACT_FEE_FCFA} FCFA • WhatsApp : Masqué</div>
             <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${msg}">Entrer en contact</a>
           </div>
         `;
