@@ -9,9 +9,9 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <style>
     :root {
-      --bg: #070c17;
-      --surface: #0e172a;
-      --surface-2: #16223b;
+      --bg: #050913;
+      --surface: #0b1324;
+      --surface-2: #111d36;
       --blue: #2563eb;
       --blue-bright: #60a5fa;
       --gold: #d4af37;
@@ -19,7 +19,7 @@
       --muted: #cbd5e1;
       --ok: #38b778;
       --err: #e05252;
-      --glow: 0 0 18px rgba(96, 165, 250, 0.42);
+      --glow: 0 0 18px rgba(96, 165, 250, 0.36);
     }
 
     * { box-sizing: border-box; }
@@ -31,21 +31,19 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 14px 48px;
+      padding: 12px 14px 48px;
     }
 
     header {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
+      gap: 12px;
+      padding: 12px 14px;
       background: var(--surface);
-      border: 2px solid var(--blue-bright);
-      box-shadow: var(--glow);
+      border-bottom: 2px solid rgba(96, 165, 250, 0.35);
       border-radius: 14px;
       position: sticky;
       top: 8px;
@@ -55,18 +53,18 @@
     .brand-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
       user-select: none;
     }
 
     .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       border: 2px solid var(--blue-bright);
-      background: linear-gradient(145deg, #0b1833, #172d5c);
-      box-shadow: 0 0 14px rgba(96, 165, 250, 0.55);
+      background: var(--surface-2);
+      box-shadow: var(--glow);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -78,14 +76,40 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      display: block;
     }
 
-    .brand {
-      font-size: 18px;
+    .brand-title {
+      font-size: 17px;
+      line-height: 1.1;
       font-weight: 900;
-      letter-spacing: 0.06em;
-      color: var(--blue-bright);
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .city-select {
+      min-width: 132px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--blue-bright);
+      background: var(--surface-2);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
     }
 
     nav {
@@ -96,15 +120,14 @@
       margin: 14px 0 18px;
     }
 
-    .nav-main {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
       width: 100%;
     }
 
-    .nav-auth {
+    .nav-secondary {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -112,18 +135,12 @@
       width: 100%;
     }
 
-    .nav-legal {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-    }
-
     .btn, input, select, textarea {
       border: 2px solid var(--blue-bright);
       background: var(--surface-2);
       color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 11px 14px;
       font-size: 14px;
     }
 
@@ -135,13 +152,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 0 10px rgba(96, 165, 250, 0.25);
+      text-align: center;
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.22);
     }
 
     .btn-sm {
-      padding: 6px 11px;
+      padding: 7px 12px;
       font-size: 12px;
-      border-radius: 8px;
+      border-radius: 10px;
     }
 
     .btn.active, .btn-primary {
@@ -151,13 +169,89 @@
       box-shadow: var(--glow);
     }
 
+    .btn-gold {
+      background: rgba(212, 175, 55, 0.08);
+      border-color: var(--gold);
+      color: #facc15;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #0b152a 0%, #091122 100%);
+      border: 2px solid var(--blue-bright);
+      box-shadow: var(--glow);
+      border-radius: 22px;
+      padding: 28px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--blue-bright);
+      background: rgba(37, 99, 235, 0.14);
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      margin: 0 auto 14px;
+      max-width: 680px;
+      font-size: clamp(28px, 6vw, 44px);
+      line-height: 1.15;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .hero-title span { color: var(--blue-bright); }
+
+    .hero-desc {
+      margin: 0 auto 22px;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .hero-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+
+    .hero-actions .btn-wide { width: 100%; }
+
     .panel {
       background: var(--surface);
       border: 2px solid var(--blue-bright);
       box-shadow: var(--glow);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
       margin-bottom: 16px;
+    }
+
+    .section-heading {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
     }
 
     .grid {
@@ -169,7 +263,7 @@
     .card {
       background: var(--surface-2);
       border: 2px solid var(--blue-bright);
-      box-shadow: 0 0 14px rgba(96, 165, 250, 0.28);
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.25);
       border-radius: 14px;
       padding: 12px;
       display: flex;
@@ -226,7 +320,7 @@
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.86);
+      background: rgba(2, 6, 15, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -242,6 +336,12 @@
     }
 
     .hidden { display: none !important; }
+
+    @media (max-width: 540px) {
+      .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brand-title { font-size: 15px; }
+      .city-select { min-width: 112px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -251,60 +351,71 @@
         <span class="brand-logo" aria-hidden="true">
           <img src="logo.svg" alt="Logo EXCELLENCE HOUSE" />
         </span>
-        <span class="brand">EXCELLENCE HOUSE</span>
+        <div>
+          <div class="brand-title">EXCELLENCE<br />HOUSE</div>
+          <div class="brand-sub">Résidence • Salon •<br />Conciergerie</div>
+        </div>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <button type="button" id="installAppBtn" class="btn btn-primary hidden">Télécharger l'application</button>
+
+      <div class="header-right">
+        <select id="headerCitySelect" class="city-select" aria-label="Choisir la ville"></select>
+        <button type="button" id="installAppBtn" class="btn btn-primary btn-sm hidden">Installer</button>
         <span id="authBadge" class="muted">Invité</span>
       </div>
     </header>
 
     <nav>
-      <div class="nav-main">
+      <div class="nav-bar">
         <button type="button" class="btn active" data-tab="home">Accueil</button>
-        <button type="button" class="btn" data-tab="services">Services &amp; Abonnements</button>
-        <button type="button" class="btn" data-tab="members">Membres</button>
-        <button type="button" class="btn" data-tab="profile">Mon Profil</button>
+        <button type="button" class="btn" data-tab="services">Services</button>
+        <button type="button" class="btn" data-tab="members">Profils</button>
+        <button type="button" class="btn" data-tab="profile">Membre</button>
       </div>
-      <div class="nav-auth">
-        <button type="button" class="btn" data-tab="auth" data-auth-mode="signup">Inscription</button>
-        <button type="button" class="btn" data-tab="auth" data-auth-mode="login">Connexion</button>
-      </div>
-      <div class="nav-legal">
+      <div class="nav-secondary">
+        <button type="button" class="btn btn-sm" data-tab="auth" data-auth-mode="signup">Inscription</button>
+        <button type="button" class="btn btn-sm" data-tab="auth" data-auth-mode="login">Connexion</button>
         <button type="button" class="btn btn-sm" data-tab="legal">CGU &amp; Confidentialité</button>
       </div>
     </nav>
 
     <!-- ACCUEIL -->
     <section id="tab-home">
-      <div class="panel">
-        <h1 style="margin:0 0 8px; color:var(--blue-bright);">EXCELLENCE HOUSE — Parakou, Bénin</h1>
-        <p class="muted" style="margin:0 0 12px;">
-          Découvrez les profils vérifiés et leurs photos complètes, nos services exclusifs et l'installation directe sur votre téléphone.
+      <div class="hero-card">
+        <div id="heroLocationBadge" class="hero-pill">Bénin • Département du Borgou • Commune de Parakou</div>
+        <h1 class="hero-title">L'expérience <span>EXCELLENCE HOUSE</span> à <span id="heroCityName">Parakou</span></h1>
+        <p class="hero-desc">
+          Réservez vos appartements meublés, tables de boissons, massages et accédez aux profils Escortes &amp; Bizzi Girls avec mise en relation directe avec l'administrateur.
         </p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" data-tab="auth" data-auth-mode="signup">S'inscrire</button>
-          <button type="button" class="btn" data-tab="auth" data-auth-mode="login">Se connecter</button>
-          <button type="button" class="btn" data-tab="services">Réserver un service</button>
-          <button type="button" class="btn" id="homeInstallHint">Installer sur Android / iPhone</button>
+        <div class="hero-actions">
+          <div class="hero-row-2">
+            <button type="button" class="btn btn-primary" data-tab="services">RÉSERVER</button>
+            <button type="button" class="btn btn-gold" data-tab="services">ABONNEMENT</button>
+          </div>
+          <div class="hero-row-2">
+            <button type="button" class="btn" data-tab="members">Voir les profils</button>
+            <button type="button" class="btn" data-tab="auth" data-auth-mode="login">Se connecter</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-wide" data-tab="auth" data-auth-mode="signup">Créer un compte</button>
+          <a class="btn btn-wide" target="_blank" rel="noopener noreferrer" href="https://wa.me/2290166434549">WhatsApp (0166434549)</a>
+          <button type="button" class="btn btn-wide" id="homeInstallHint">Installer l'application</button>
         </div>
       </div>
 
       <div class="panel">
-        <h2 style="margin:0 0 12px; color:var(--blue-bright);">Profils Filles &amp; Escortes (Photo complète)</h2>
-        <div id="homeGirlsGrid" class="grid"></div>
+        <h2 class="section-heading">Nos Services</h2>
+        <div id="homeServicesGrid" class="grid"></div>
       </div>
 
       <div class="panel">
-        <h2 style="margin:0 0 12px; color:var(--blue-bright);">Nos Services</h2>
-        <div id="homeServicesGrid" class="grid"></div>
+        <h2 class="section-heading">Profils Filles &amp; Escortes (Photo complète)</h2>
+        <div id="homeGirlsGrid" class="grid"></div>
       </div>
     </section>
 
     <!-- SERVICES & ABONNEMENTS -->
     <section id="tab-services" class="hidden">
       <div class="panel">
-        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Réservation de Services (Date &amp; Heure → WhatsApp Admin)</h2>
+        <h2 class="section-heading">Réservation de Services</h2>
         <form id="bookingForm">
           <div class="field">
             <label>Service</label>
@@ -320,13 +431,13 @@
           <div class="field"><label>Date</label><input id="bookingDate" type="date" required /></div>
           <div class="field"><label>Heure</label><input id="bookingTime" type="time" required /></div>
           <div class="field"><label>Précisions (optionnel)</label><textarea id="bookingNotes" rows="2"></textarea></div>
-          <button type="submit" class="btn btn-primary">Réserver &amp; envoyer sur WhatsApp Admin</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Réserver &amp; envoyer sur WhatsApp Admin</button>
           <div id="bookingStatus" class="notice hidden"></div>
         </form>
       </div>
 
       <div class="panel">
-        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Abonnements (Paiement MoMo Admin : 01 66 43 45 49)</h2>
+        <h2 class="section-heading">Abonnements (MoMo Admin : 01 66 43 45 49)</h2>
         <form id="subForm">
           <div class="field">
             <label>Formule d'abonnement</label>
@@ -337,28 +448,28 @@
               <option value="annuel">Annuel — 120 000 FCFA</option>
             </select>
           </div>
-          <div class="field"><label>Numéro MoMo utilisé pour le paiement</label><input id="subMomo" type="tel" required placeholder="01XXXXXXXX" /></div>
+          <div class="field"><label>Numéro MoMo utilisé</label><input id="subMomo" type="tel" required placeholder="01XXXXXXXX" /></div>
           <div class="field"><label>Référence de transaction MoMo</label><input id="subRef" type="text" required placeholder="TX-..." /></div>
-          <button type="submit" class="btn btn-primary">Enregistrer la demande d'abonnement</button>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Enregistrer la demande d'abonnement</button>
           <div id="subStatus" class="notice hidden"></div>
         </form>
       </div>
     </section>
 
-    <!-- MEMBRES -->
+    <!-- PROFILS / MEMBRES -->
     <section id="tab-members" class="hidden">
       <div class="panel">
-        <h2 style="margin:0 0 12px; color:var(--blue-bright);">Tous les Membres Inscrits</h2>
-        <p class="muted">Le numéro WhatsApp est masqué pour les clients et visible uniquement par l'administrateur.</p>
+        <h2 class="section-heading">Tous les Profils &amp; Membres</h2>
+        <p class="muted" style="text-align:center;">Le numéro WhatsApp est masqué pour les clients et visible uniquement par l'administrateur.</p>
         <div id="membersGrid" class="grid"></div>
       </div>
     </section>
 
-    <!-- PROFIL -->
+    <!-- MEMBRE / MON PROFIL -->
     <section id="tab-profile" class="hidden">
       <div id="myProfileBox" class="panel">
-        <h2 style="margin:0 0 12px; color:var(--blue-bright);">Mon Profil</h2>
-        <div id="myProfileContent" class="muted">Connectez-vous pour consulter votre profil.</div>
+        <h2 class="section-heading">Mon Profil</h2>
+        <div id="myProfileContent" class="muted" style="text-align:center;">Connectez-vous pour consulter votre profil.</div>
       </div>
     </section>
 
@@ -433,40 +544,9 @@
     <!-- CGU & CONFIDENTIALITÉ -->
     <section id="tab-legal" class="hidden">
       <div class="panel">
-        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Conditions Générales d'Utilisation (CGU) — EXCELLENCE HOUSE</h2>
-        <p class="muted"><strong>Dernière mise à jour :</strong> Décembre 2026 • <strong>Zone d'opération :</strong> Bénin (Parakou, Glazoué, Cotonou et villes partenaires).</p>
-
-        <h3 style="color:var(--blue-bright); margin-top:16px;">1. Objet et acceptation</h3>
-        <p class="muted">
-          Les présentes Conditions Générales d'Utilisation régissent l'accès et l'utilisation de l'application web et mobile (PWA) <strong>EXCELLENCE HOUSE</strong>. En créant un compte, en parcourant les profils ou en effectuant une réservation, vous acceptez sans réserve l'intégralité de ces conditions.
-        </p>
-
-        <h3 style="color:var(--blue-bright);">2. Condition d'âge (18 ans minimum)</h3>
-        <p class="muted">
-          L'accès à la plateforme est strictement réservé aux personnes majeures âgées d'au moins <strong>18 ans révolus</strong>. Lors de l'inscription, chaque utilisateur renseigne sa date de naissance. Toute fausse déclaration, usurpation d'identité ou tentative d'accès par un mineur entraîne la suspension immédiate et la suppression du compte.
-        </p>
-
-        <h3 style="color:var(--blue-bright);">3. Rôle de la plateforme et services proposés</h3>
-        <p class="muted">
-          EXCELLENCE HOUSE agit comme interface de présentation, de pré-réservation et de mise en relation encadrée pour les services suivants : appartements meublés, tables de boissons, massages, accompagnement (escorte girls / hommes) et profils Bizzi Girls. La plateforme ne garantit pas la disponibilité permanente d'un prestataire sans validation préalable de l'administration.
-        </p>
-
-        <h3 style="color:var(--blue-bright);">4. Réservations, abonnements et paiements MoMo</h3>
-        <p class="muted">
-          Les demandes de réservation (date, heure, service) sont enregistrées puis transmises vers le canal WhatsApp de l'administration pour confirmation. Les formules d'abonnement (hebdomadaire, quinzaine, mensuel, annuel) font l'objet d'un règlement sur le numéro Mobile Money (MoMo) indiqué par l'administration et d'une vérification de référence de transaction.
-        </p>
-
-        <h3 style="color:var(--blue-bright);">5. Règles de conduite et modération</h3>
-        <p class="muted">
-          Il est strictement interdit de publier des photos volées, non consenties ou trompeuses, de harceler d'autres membres, de contourner les règles de sécurité ou de diffuser du contenu illicite. L'administrateur dispose du droit de mettre un compte en attente, de le suspendre ou de le supprimer définitivement.
-        </p>
-
-        <hr style="border:0; border-top:2px solid rgba(96,165,250,0.35); margin:22px 0;" />
-
-        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Politique de Confidentialité — EXCELLENCE HOUSE</h2>
-        <p class="muted">
-          Les numéros WhatsApp sont enregistrés dans la table dédiée <code>profile_contacts</code> protégée par RLS et RPC. Seul l'utilisateur concerné et l'administrateur autorisé peuvent les consulter. Contact officiel : <strong>+229 01 66 43 45 49</strong>.
-        </p>
+        <h2 class="section-heading">Conditions Générales d'Utilisation (CGU)</h2>
+        <p class="muted"><strong>Adresse officielle :</strong> Bénin, département du Borgou, commune de Parakou.</p>
+        <p class="muted">L'accès à la plateforme est réservé aux personnes majeures (18+ ans). Les demandes de réservation sont transmises à l'administration sur WhatsApp, et les numéros WhatsApp des membres restent isolés dans <code>profile_contacts</code>.</p>
       </div>
     </section>
   </div>
@@ -490,8 +570,7 @@
     const BENIN_CITIES = [
       "Parakou", "Cotonou", "Porto-Novo", "Abomey-Calavi", "Abomey", "Bohicon",
       "Djougou", "Natitingou", "Lokossa", "Ouidah", "Kandi", "Malanville",
-      "Pobè", "Sakété", "Savè", "Dassa-Zoumè", "Glazoué", "Comè", "Grand-Popo",
-      "Covè", "Banikoara", "Nikki", "Tchaourou", "Allada", "Aplahoué"
+      "Glazoué", "Dassa-Zoumè", "Savè", "Comè", "Grand-Popo"
     ];
 
     const SERVICES_LIST = [
@@ -543,6 +622,22 @@
       return sb.storage.from(bucket).getPublicUrl(path).data?.publicUrl || "";
     }
 
+    const cityOptionsHtml = BENIN_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    const headerCitySelect = document.getElementById("headerCitySelect");
+    const signupCitySelect = document.getElementById("signupCity");
+    headerCitySelect.innerHTML = cityOptionsHtml;
+    signupCitySelect.innerHTML = cityOptionsHtml;
+
+    headerCitySelect.addEventListener("change", () => {
+      const city = headerCitySelect.value;
+      document.getElementById("heroCityName").textContent = city;
+      document.getElementById("heroLocationBadge").textContent =
+        city === "Parakou"
+          ? "Bénin • Département du Borgou • Commune de Parakou"
+          : `Bénin • ${city}`;
+      renderProfileGrids();
+    });
+
     const loginForm = document.getElementById("loginForm");
     const signupForm = document.getElementById("signupForm");
     const resetForm = document.getElementById("resetForm");
@@ -569,14 +664,12 @@
       });
       if (tab === "auth") setAuthMode(authMode || "login");
       if (tab === "profile") renderMyProfile();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.querySelectorAll("[data-tab]").forEach((el) => {
       el.addEventListener("click", () => switchTab(el.dataset.tab, el.dataset.authMode || null));
     });
-
-    const citySelect = document.getElementById("signupCity");
-    citySelect.innerHTML = BENIN_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
 
     document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -645,13 +738,11 @@
     }
     document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("profileModal").classList.add("hidden"));
 
-    async function loadProfiles() {
-      const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false }).limit(100);
-      if (error) return;
-      allProfilesCache = data || [];
+    function renderProfileGrids() {
+      const filtered = allProfilesCache;
 
-      const girls = allProfilesCache.filter((p) => GIRL_ROLES.has(p.role));
-      document.getElementById("homeGirlsGrid").innerHTML = (girls.length ? girls : allProfilesCache).map((p) => {
+      const girls = filtered.filter((p) => GIRL_ROLES.has(p.role));
+      document.getElementById("homeGirlsGrid").innerHTML = (girls.length ? girls : filtered).map((p) => {
         const img = publicStorageUrl("full-body-photos", p.full_photo_path) || publicStorageUrl("avatar", p.avatar_path);
         return `
           <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
@@ -660,9 +751,9 @@
             <div class="muted">${escapeHtml(p.city)} • ${escapeHtml(p.role)}</div>
           </div>
         `;
-      }).join("") || `<div class="muted">Aucun profil inscrit pour le moment.</div>`;
+      }).join("") || `<div class="muted" style="text-align:center;">Aucun profil inscrit pour le moment.</div>`;
 
-      document.getElementById("membersGrid").innerHTML = allProfilesCache.map((p) => {
+      document.getElementById("membersGrid").innerHTML = filtered.map((p) => {
         const img = publicStorageUrl("avatar", p.avatar_path) || publicStorageUrl("full-body-photos", p.full_photo_path);
         const isEscort = ESCORT_ROLES.has(p.role);
         const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name} (${p.role}, ${p.city}).`);
@@ -675,7 +766,7 @@
             ${isEscort ? `<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${msg}">Entrer en contact</a>` : ""}
           </div>
         `;
-      }).join("") || `<div class="muted">Aucun membre.</div>`;
+      }).join("") || `<div class="muted" style="text-align:center;">Aucun membre.</div>`;
 
       document.querySelectorAll("[data-pid]").forEach((el) => {
         el.addEventListener("click", (e) => {
@@ -684,6 +775,13 @@
           if (found) openProfileModal(found);
         });
       });
+    }
+
+    async function loadProfiles() {
+      const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false }).limit(100);
+      if (error) return;
+      allProfilesCache = data || [];
+      renderProfileGrids();
     }
 
     function renderMyProfile() {
@@ -696,9 +794,9 @@
       const avatar = publicStorageUrl("avatar", p.avatar_path);
       const full = publicStorageUrl("full-body-photos", p.full_photo_path);
       box.innerHTML = `
-        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;">
           ${avatar ? `<img src="${escapeHtml(avatar)}" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-bright);" />` : ""}
-          <div>
+          <div style="text-align:left;">
             <div><strong>Pseudo :</strong> ${escapeHtml(p.display_name)}</div>
             <div><strong>E-mail :</strong> ${escapeHtml(p.email || currentUser.email)}</div>
             <div><strong>Ville :</strong> ${escapeHtml(p.city)}</div>
@@ -788,7 +886,7 @@
       if (!email) return setNotice(st, "Entrez votre adresse e-mail.", "err");
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
       if (error) return setNotice(st, error.message, "err");
-      setNotice(st, "Code OTP envoyé par e-mail (configurez le template OTP 6 chiffres dans Supabase Auth).", "ok");
+      setNotice(st, "Code OTP envoyé par e-mail.", "ok");
     });
 
     resetForm.addEventListener("submit", async (e) => {
