@@ -602,14 +602,20 @@
       el.classList.remove("hidden");
     }
 
-    function isAdult18(dateStr) {
-      if (!dateStr) return false;
+    function computeAge(dateStr) {
+      if (!dateStr) return null;
       const d = new Date(dateStr);
+      if (Number.isNaN(d.getTime())) return null;
       const now = new Date();
       let age = now.getFullYear() - d.getFullYear();
       const m = now.getMonth() - d.getMonth();
       if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
-      return age >= 18;
+      return age;
+    }
+
+    function isAdult18(dateStr) {
+      const age = computeAge(dateStr);
+      return age !== null && age >= 18;
     }
 
     function isValidPassword(pw) {
@@ -723,7 +729,7 @@
     function openProfileModal(p) {
       const isEscort = ESCORT_ROLES.has(p.role);
       const photo = (isEscort ? publicStorageUrl("full-body-photos", p.full_photo_path) : "")
-        || publicStorageUrl("avatar", p.avatar_path);
+        || publicStorageUrl("avatars", p.avatar_path);
       const contactMsg = encodeURIComponent(
         `Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le profil : ${p.display_name} (${p.role}, ${p.city}).`
       );
@@ -743,7 +749,7 @@
 
       const girls = filtered.filter((p) => GIRL_ROLES.has(p.role));
       document.getElementById("homeGirlsGrid").innerHTML = (girls.length ? girls : filtered).map((p) => {
-        const img = publicStorageUrl("full-body-photos", p.full_photo_path) || publicStorageUrl("avatar", p.avatar_path);
+        const img = publicStorageUrl("full-body-photos", p.full_photo_path) || publicStorageUrl("avatars", p.avatar_path);
         return `
           <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
             ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card-placeholder">EXCELLENCE HOUSE</div>`}
@@ -754,7 +760,7 @@
       }).join("") || `<div class="muted" style="text-align:center;">Aucun profil inscrit pour le moment.</div>`;
 
       document.getElementById("membersGrid").innerHTML = filtered.map((p) => {
-        const img = publicStorageUrl("avatar", p.avatar_path) || publicStorageUrl("full-body-photos", p.full_photo_path);
+        const img = publicStorageUrl("avatars", p.avatar_path) || publicStorageUrl("full-body-photos", p.full_photo_path);
         const isEscort = ESCORT_ROLES.has(p.role);
         const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name} (${p.role}, ${p.city}).`);
         return `
@@ -791,7 +797,7 @@
         return;
       }
       const p = currentProfile;
-      const avatar = publicStorageUrl("avatar", p.avatar_path);
+      const avatar = publicStorageUrl("avatars", p.avatar_path);
       const full = publicStorageUrl("full-body-photos", p.full_photo_path);
       box.innerHTML = `
         <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;">
@@ -848,15 +854,36 @@
       const pseudo = document.getElementById("signupPseudo").value.trim();
       const city = document.getElementById("signupCity").value;
       const whatsapp = document.getElementById("signupWhatsapp").value.trim();
+      const age = computeAge(birth);
 
-      const { data: authData, error: authErr } = await sb.auth.signUp({ email, password: pw });
+      setNotice(st, "Création du compte en cours...");
+
+      const { data: authData, error: authErr } = await sb.auth.signUp({
+        email,
+        password: pw,
+        options: {
+          data: {
+            display_name: pseudo,
+            city,
+            service_type: role,
+            birth_date: birth,
+            age,
+            whatsapp_number: whatsapp
+          }
+        }
+      });
       if (authErr) return setNotice(st, authErr.message, "err");
+
       const uid = authData.user?.id;
       if (!uid) return setNotice(st, "Vérifiez votre boîte e-mail pour confirmer votre compte.", "ok");
 
+      if (!authData.session) {
+        return setNotice(st, "Compte créé. Confirmez votre e-mail pour finaliser votre photo de profil.", "ok");
+      }
+
       const extA = (avatarFile.name.split(".").pop() || "jpg").toLowerCase();
       const avatarPath = `${uid}/avatar_${Date.now()}.${extA}`;
-      const { error: upAErr } = await sb.storage.from("Avatar").upload(avatarPath, avatarFile, { upsert: true });
+      const { error: upAErr } = await sb.storage.from("avatars").upload(avatarPath, avatarFile, { upsert: true });
       if (upAErr) return setNotice(st, `Avatar : ${upAErr.message}`, "err");
 
       let fullPath = null;
@@ -868,13 +895,27 @@
       }
 
       const { error: profErr } = await sb.from("profiles").upsert({
-        id: uid, display_name: pseudo, email, birth_date: birth, city, role,
-        avatar_path: avatarPath, full_photo_path: fullPath, account_status: "pending"
+        id: uid,
+        display_name: pseudo,
+        email,
+        birth_date: birth,
+        age,
+        city,
+        role,
+        service_type: role,
+        avatar_path: avatarPath,
+        full_photo_path: fullPath,
+        account_status: "pending"
       }, { onConflict: "id" });
       if (profErr) return setNotice(st, `Profil : ${profErr.message}`, "err");
 
       const { error: waErr } = await sb.rpc("upsert_my_profile_contact", { p_whatsapp: whatsapp });
-      if (waErr) return setNotice(st, `WhatsApp : ${waErr.message}`, "err");
+      if (waErr) {
+        await sb.from("profile_contacts").upsert(
+          { profile_id: uid, whatsapp_number: whatsapp || "non renseigne" },
+          { onConflict: "profile_id" }
+        );
+      }
 
       setNotice(st, "Inscription réussie et numéro WhatsApp enregistré.", "ok");
       await loadProfiles();
