@@ -278,7 +278,7 @@
         { data: bookings },
         { data: subs }
       ] = await Promise.all([
-        sb.from("profiles").select("*").order("created_at", { ascending: false }),
+        sb.rpc("admin_list_profiles"),
         sb.from("profile_contacts").select("*"),
         sb.from("bookings").select("*").order("created_at", { ascending: false }),
         sb.from("subscription_requests").select("*").order("created_at", { ascending: false })
