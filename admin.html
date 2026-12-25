@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin — EXCELLENCE HOUSE</title>
+  <title>Administration — EXCELLENCE HOUSE</title>
   <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <style>
     :root {
       --bg: #070c17;
@@ -12,7 +13,6 @@
       --surface-2: #16223b;
       --blue: #2563eb;
       --blue-bright: #60a5fa;
-      --gold: #d4af37;
       --text: #f8fafc;
       --muted: #cbd5e1;
       --ok: #38b778;
@@ -21,46 +21,62 @@
     }
 
     * { box-sizing: border-box; }
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
-    .wrap {
-      max-width: 1180px;
+    .container {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 18px 16px 42px;
+      padding: 14px 14px 48px;
     }
 
-    .top {
+    header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 14px 16px;
       background: var(--surface);
       border: 2px solid var(--blue-bright);
       box-shadow: var(--glow);
-      border-radius: 16px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      margin-bottom: 16px;
     }
 
-    .title {
-      margin: 0;
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid var(--blue-bright);
+      background: linear-gradient(145deg, #0b1833, #172d5c);
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand {
       font-size: 18px;
+      font-weight: 900;
       color: var(--blue-bright);
-      letter-spacing: 0.04em;
-    }
-
-    .sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
     }
 
     .panel {
@@ -69,12 +85,12 @@
       box-shadow: var(--glow);
       border-radius: 16px;
       padding: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -82,37 +98,23 @@
     .stat {
       background: var(--surface-2);
       border: 2px solid var(--blue-bright);
-      box-shadow: var(--glow);
       border-radius: 12px;
       padding: 14px;
     }
 
     .stat-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--gold);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--blue-bright);
     }
 
-    .stat-lbl {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .btn, input {
+    .btn, input, select {
       border: 2px solid var(--blue-bright);
       background: var(--surface-2);
       color: var(--text);
       border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 13px;
+      padding: 9px 12px;
+      font-size: 14px;
     }
 
     .btn {
@@ -123,237 +125,126 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 0 10px rgba(96, 165, 250, 0.25);
     }
 
-    .btn.active, .btn-primary {
+    .btn-primary {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
       border-color: #93c5fd;
       color: #fff;
-      box-shadow: var(--glow);
-    }
-
-    .btn-ok { border-color: var(--ok); color: #a7f3d0; }
-    .btn-err { border-color: var(--err); color: #fecaca; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      font-size: 13px;
-      color: var(--muted);
     }
 
     .table-wrap {
       overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
       border: 2px solid var(--blue-bright);
-      border-radius: 14px;
-      box-shadow: var(--glow);
-      background: var(--surface);
+      border-radius: 12px;
     }
 
     table {
       width: 100%;
-      min-width: 900px;
       border-collapse: collapse;
-      font-size: 13.5px;
-      color: var(--text);
+      min-width: 780px;
     }
 
     th, td {
-      padding: 12px;
-      border: 2px solid rgba(96, 165, 250, 0.45);
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(96, 165, 250, 0.25);
       text-align: left;
-      vertical-align: middle;
-      white-space: nowrap;
+      font-size: 13px;
     }
 
-    thead th {
-      background: #13223e;
-      color: #93c5fd;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 2px solid var(--blue-bright);
-    }
-
-    tbody tr { background: rgba(14, 23, 42, 0.96); }
-    tbody tr:nth-child(even) { background: rgba(22, 34, 59, 0.92); }
-    tbody tr:hover { background: rgba(37, 99, 235, 0.22); }
-
-    .avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--blue-bright);
+    th {
       background: var(--surface-2);
-      display: block;
+      color: var(--blue-bright);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 2px solid var(--blue-bright);
-      background: rgba(37, 99, 235, 0.18);
-      color: #bfdbfe;
-      text-transform: uppercase;
-    }
-
-    .badge.verified, .badge.confirmed, .badge.approved {
-      border-color: var(--ok);
-      color: #a7f3d0;
-      background: rgba(56, 183, 120, 0.16);
-    }
-
-    .badge.suspended, .badge.cancelled, .badge.rejected {
-      border-color: var(--err);
-      color: #fecaca;
-      background: rgba(224, 82, 82, 0.16);
-    }
-
+    .muted { color: var(--muted); font-size: 13px; }
     .notice {
+      margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 13px;
-      margin-top: 10px;
-      background: var(--surface-2);
       border: 2px solid var(--blue-bright);
-      box-shadow: 0 0 10px rgba(96, 165, 250, 0.2);
+      background: var(--surface-2);
+      font-size: 13px;
     }
-
-    .notice.ok { border-color: var(--ok); color: #a7f3d0; }
     .notice.err { border-color: var(--err); color: #fecaca; }
+    .notice.ok { border-color: var(--ok); color: #a7f3d0; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <div>
-        <h1 class="title">ADMINISTRATION — EXCELLENCE HOUSE</h1>
-        <div id="adminIdentity" class="sub">Vérification de session en cours…</div>
+  <div class="container">
+    <header>
+      <div class="brand-wrap">
+        <span class="brand-logo"><img src="logo.svg" alt="Logo EXCELLENCE HOUSE" /></span>
+        <span class="brand">ADMIN — EXCELLENCE HOUSE</span>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a class="btn" href="index.html">Retour au site</a>
-        <button type="button" id="refreshBtn" class="btn hidden">Actualiser</button>
-        <button type="button" id="logoutBtn" class="btn btn-err hidden">Déconnexion</button>
+        <a href="index.html" class="btn">Retour au site</a>
+        <button type="button" id="logoutBtn" class="btn hidden">Déconnexion</button>
       </div>
     </header>
 
-    <section id="authBox" class="panel" style="max-width:460px; margin:24px auto;">
-      <h2 style="margin:0 0 12px; font-size:17px; color:var(--blue-bright);">Connexion Administrateur</h2>
+    <!-- CONNEXION ADMIN -->
+    <section id="adminLoginSection" class="panel" style="max-width:460px; margin:24px auto;">
+      <h2 style="margin:0 0 12px; color:var(--blue-bright);">Connexion Administrateur</h2>
       <form id="adminLoginForm">
-        <div class="field">
-          <label for="adminEmail">Adresse e-mail</label>
-          <input id="adminEmail" type="email" required placeholder="admin@exemple.com" />
-        </div>
-        <div class="field">
-          <label for="adminPassword">Mot de passe</label>
-          <input id="adminPassword" type="password" required minlength="6" placeholder="Mot de passe" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Se connecter</button>
-        <div id="authNotice" class="notice hidden"></div>
+        <div style="margin-bottom:10px;"><input id="adminEmail" type="email" required placeholder="E-mail admin" style="width:100%;" /></div>
+        <div style="margin-bottom:12px;"><input id="adminPassword" type="password" required placeholder="Mot de passe" style="width:100%;" /></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Accéder au tableau de bord</button>
+        <div id="adminLoginStatus" class="notice hidden"></div>
       </form>
     </section>
 
-    <section id="deniedBox" class="panel hidden" style="max-width:520px; margin:24px auto; text-align:center;">
-      <h2 style="margin:0 0 8px; color:#fecaca;">Accès refusé</h2>
-      <p style="color:var(--muted); margin:0 0 14px;">
-        Ce compte n'a pas le rôle <strong>ADMIN</strong>. Connectez-vous avec un compte administrateur autorisé.
-      </p>
-      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-        <a class="btn btn-primary" href="index.html">Retour à l'accueil</a>
-        <button type="button" id="deniedLogoutBtn" class="btn">Changer de compte</button>
-      </div>
-    </section>
-
-    <section id="adminApp" class="hidden">
+    <!-- TABLEAU DE BORD -->
+    <section id="adminDashboard" class="hidden">
       <div class="stats">
-        <div class="stat"><div id="statProfiles" class="stat-val">0</div><div class="stat-lbl">Profils inscrits</div></div>
-        <div class="stat"><div id="statWhatsapp" class="stat-val">0</div><div class="stat-lbl">Numéros WhatsApp</div></div>
-        <div class="stat"><div id="statBookings" class="stat-val">0</div><div class="stat-lbl">Réservations</div></div>
-        <div class="stat"><div id="statSubs" class="stat-val">0</div><div class="stat-lbl">Abonnements</div></div>
+        <div class="stat"><div class="muted">Profils</div><div id="statProfiles" class="stat-val">0</div></div>
+        <div class="stat"><div class="muted">Réservations</div><div id="statBookings" class="stat-val">0</div></div>
+        <div class="stat"><div class="muted">Abonnements</div><div id="statSubs" class="stat-val">0</div></div>
       </div>
 
-      <div class="tabs">
-        <button type="button" class="btn active" data-tab="profiles">Profils (Tableau)</button>
-        <button type="button" class="btn" data-tab="bookings">Réservations</button>
-        <button type="button" class="btn" data-tab="subs">Abonnements MoMo</button>
-      </div>
-
-      <div id="tab-profiles" class="panel">
+      <div class="panel">
+        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Membres &amp; Contacts WhatsApp (Privé Admin)</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Avatar</th>
                 <th>Pseudo</th>
-                <th>Âge</th>
-                <th>WhatsApp</th>
                 <th>Ville</th>
                 <th>Rôle</th>
                 <th>Statut</th>
+                <th>WhatsApp</th>
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="profilesBody"></tbody>
+            <tbody id="profilesTbody"></tbody>
           </table>
         </div>
       </div>
 
-      <div id="tab-bookings" class="panel hidden">
+      <div class="panel">
+        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Réservations</h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>#</th>
-                <th>Service</th>
-                <th>Date</th>
-                <th>Heure</th>
-                <th>Client ID</th>
-                <th>Note</th>
-                <th>Statut</th>
-                <th>Actions</th>
-              </tr>
+              <tr><th>Service</th><th>Date</th><th>Heure</th><th>Statut</th><th>Note</th><th>Action</th></tr>
             </thead>
-            <tbody id="bookingsBody"></tbody>
+            <tbody id="bookingsTbody"></tbody>
           </table>
         </div>
       </div>
 
-      <div id="tab-subs" class="panel hidden">
+      <div class="panel">
+        <h2 style="margin:0 0 10px; color:var(--blue-bright);">Demandes d'abonnements MoMo</h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>#</th>
-                <th>Formule</th>
-                <th>Montant</th>
-                <th>MoMo Client</th>
-                <th>Référence</th>
-                <th>Client ID</th>
-                <th>Statut</th>
-                <th>Actions</th>
-              </tr>
+              <tr><th>Formule</th><th>Montant</th><th>MoMo</th><th>Référence</th><th>Statut</th><th>Action</th></tr>
             </thead>
-            <tbody id="subsBody"></tbody>
+            <tbody id="subsTbody"></tbody>
           </table>
         </div>
       </div>
-
-      <div id="adminNotice" class="notice hidden"></div>
     </section>
   </div>
 
@@ -363,327 +254,135 @@
     const SUPABASE_ANON_KEY = "sb_publishable_qlEOMi1prNyZdeqMY6ghAg_Cy0y7KQw";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const STATUS_LABELS = {
-      pending: "EN ATTENTE",
-      verified: "VÉRIFIÉ",
-      approved: "VALIDÉ",
-      confirmed: "CONFIRMÉ",
-      suspended: "SUSPENDU",
-      rejected: "REJETÉ",
-      cancelled: "ANNULÉ"
-    };
-
-    const authBox = document.getElementById("authBox");
-    const deniedBox = document.getElementById("deniedBox");
-    const adminApp = document.getElementById("adminApp");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const adminIdentity = document.getElementById("adminIdentity");
-
-    function escapeHtml(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
     }
 
-    function showNotice(el, msg, type = "") {
+    function showLoginNotice(msg, type = "err") {
+      const el = document.getElementById("adminLoginStatus");
       el.textContent = msg;
-      el.className = `notice ${type}`.trim();
+      el.className = `notice ${type}`;
       el.classList.remove("hidden");
     }
 
-    function formatStatusLabel(status) {
-      const key = String(status || "").trim().toLowerCase();
-      return STATUS_LABELS[key] || (status ? String(status).toUpperCase() : "INCONNU");
-    }
-
-    function computeAge(birthDateStr) {
-      if (!birthDateStr) return "—";
-      const match = String(birthDateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (!match) return "—";
-      const today = new Date();
-      let age = today.getFullYear() - Number(match[1]);
-      const diff = today.getMonth() + 1 - Number(match[2]);
-      if (diff < 0 || (diff === 0 && today.getDate() < Number(match[3]))) age--;
-      return age >= 0 && age < 130 ? `${age} ans` : "—";
-    }
-
-    function resolveAvatarUrl(path) {
-      if (!path) return "";
-      if (/^https?:\/\//i.test(path)) return path;
-      return sb.storage.from("Avatar").getPublicUrl(path).data?.publicUrl || "";
-    }
-
-    function formatWhatsappHref(raw) {
-      const digits = String(raw || "").replace(/\D/g, "");
-      if (!digits) return null;
-      const normalized = (digits.length === 8 || digits.length === 10) ? `229${digits}` : digits;
-      return `https://wa.me/${normalized}`;
-    }
-
-    async function sendUserNotification({ userId, kind, relatedId, title, message }) {
-      if (!userId) return { ok: true };
-      const { error } = await sb.from("notifications").insert({
-        user_id: userId,
-        kind: kind || "system",
-        related_id: relatedId ? String(relatedId) : null,
-        title,
-        message
-      });
-      return error ? { ok: false, error: error.message } : { ok: true };
-    }
-
-    async function checkAdminAccess() {
-      const { data: { session } } = await sb.auth.getSession();
-      const user = session?.user || null;
-      if (!user) {
-        authBox.classList.remove("hidden");
-        deniedBox.classList.add("hidden");
-        adminApp.classList.add("hidden");
-        refreshBtn.classList.add("hidden");
-        logoutBtn.classList.add("hidden");
-        adminIdentity.textContent = "Non connecté";
-        return;
-      }
-
-      const { data: profile, error } = await sb
-        .from("profiles")
-        .select("id, display_name, role")
-        .eq("id", user.id)
-        .single();
-
-      if (error || String(profile?.role || "").toLowerCase() !== "admin") {
-        authBox.classList.add("hidden");
-        deniedBox.classList.remove("hidden");
-        adminApp.classList.add("hidden");
-        refreshBtn.classList.add("hidden");
-        logoutBtn.classList.remove("hidden");
-        adminIdentity.textContent = `${user.email} • Rôle : ${profile?.role || "inconnu"}`;
-        return;
-      }
-
-      authBox.classList.add("hidden");
-      deniedBox.classList.add("hidden");
-      adminApp.classList.remove("hidden");
-      refreshBtn.classList.remove("hidden");
-      logoutBtn.classList.remove("hidden");
-      adminIdentity.textContent = `${profile.display_name || "Admin"} (${user.email}) • ADMIN`;
-      await loadAllData();
-    }
-
-    async function loadAllData() {
-      const notice = document.getElementById("adminNotice");
-      notice.classList.add("hidden");
-
-      const [profilesRes, contactsRes, bookingsRes, subsRes] = await Promise.all([
-        sb.from("profiles").select("*").order("created_at", { ascending: false }).limit(200),
-        sb.from("profile_contacts").select("profile_id, whatsapp_number"),
-        sb.from("bookings").select("*").order("created_at", { ascending: false }).limit(200),
-        sb.from("subscription_requests").select("*").order("created_at", { ascending: false }).limit(200)
-      ]);
-
-      const profiles = profilesRes.data || [];
-      const contactsMap = new Map(
-        (contactsRes.error ? [] : (contactsRes.data || []))
-          .map((c) => [c.profile_id, String(c.whatsapp_number || "").trim()])
-          .filter(([k, v]) => Boolean(k) && Boolean(v))
-      );
-      const bookings = bookingsRes.data || [];
-      const subs = subsRes.data || [];
-
-      let waCount = 0;
-
-      document.getElementById("profilesBody").innerHTML = profiles.map((p, index) => {
-        const avatarUrl = resolveAvatarUrl(p.avatar_path);
-        const avatarCell = avatarUrl
-          ? `<img src="${escapeHtml(avatarUrl)}" alt="" class="avatar" onerror="this.remove()" />`
-          : `<div class="avatar" style="display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">EH</div>`;
-        const rawWa = contactsMap.get(p.id) || "";
-        const waHref = formatWhatsappHref(rawWa);
-        if (waHref) waCount++;
-        const waCell = waHref
-          ? `<a class="btn btn-sm" href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(rawWa)}</a>`
-          : "—";
-        const st = String(p.account_status || "pending").toLowerCase();
-        const safeId = escapeHtml(p.id);
-        return `
-          <tr>
-            <td><strong>${index + 1}</strong></td>
-            <td>${avatarCell}</td>
-            <td><strong>${escapeHtml(p.display_name || "—")}</strong></td>
-            <td><strong>${escapeHtml(computeAge(p.birth_date))}</strong></td>
-            <td>${waCell}</td>
-            <td>${escapeHtml(p.city || "—")}</td>
-            <td>${escapeHtml(p.role || "—")}</td>
-            <td><span class="badge ${escapeHtml(st)}">${escapeHtml(formatStatusLabel(st))}</span></td>
-            <td>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="btn btn-sm btn-ok" onclick="setProfileStatus('${safeId}','verified')">Valider</button>
-                <button type="button" class="btn btn-sm" onclick="setProfileStatus('${safeId}','suspended')">Suspendre</button>
-                <button type="button" class="btn btn-sm btn-err" onclick="deleteProfile('${safeId}')">Supprimer</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("") || `<tr><td colspan="9" style="text-align:center;">Aucun profil inscrit.</td></tr>`;
-
-      document.getElementById("bookingsBody").innerHTML = bookings.map((b, index) => {
-        const st = String(b.status || "pending").toLowerCase();
-        const safeId = escapeHtml(b.id);
-        return `
-          <tr>
-            <td><strong>${index + 1}</strong></td>
-            <td>${escapeHtml(b.service_type || "—")}</td>
-            <td>${escapeHtml(b.booking_date || "—")}</td>
-            <td>${escapeHtml(b.time_slot || "—")}</td>
-            <td><code>${escapeHtml(String(b.client_id || "").slice(0, 8))}</code></td>
-            <td>${escapeHtml(b.notes || "—")}</td>
-            <td><span class="badge ${escapeHtml(st)}">${escapeHtml(formatStatusLabel(st))}</span></td>
-            <td>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="btn btn-sm btn-ok" onclick="setBookingStatus('${safeId}','confirmed')">Confirmer</button>
-                <button type="button" class="btn btn-sm btn-err" onclick="setBookingStatus('${safeId}','cancelled')">Annuler</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("") || `<tr><td colspan="8" style="text-align:center;">Aucune réservation.</td></tr>`;
-
-      document.getElementById("subsBody").innerHTML = subs.map((s, index) => {
-        const st = String(s.status || "pending").toLowerCase();
-        const safeId = escapeHtml(s.id);
-        return `
-          <tr>
-            <td><strong>${index + 1}</strong></td>
-            <td>${escapeHtml(s.plan_type || "—")}</td>
-            <td>${escapeHtml(s.amount_fcfa ?? "—")} FCFA</td>
-            <td>${escapeHtml(s.momo_phone || "—")}</td>
-            <td>${escapeHtml(s.payment_reference || "—")}</td>
-            <td><code>${escapeHtml(String(s.client_id || "").slice(0, 8))}</code></td>
-            <td><span class="badge ${escapeHtml(st)}">${escapeHtml(formatStatusLabel(st))}</span></td>
-            <td>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="btn btn-sm btn-ok" onclick="setSubStatus('${safeId}','approved')">Approuver</button>
-                <button type="button" class="btn btn-sm btn-err" onclick="setSubStatus('${safeId}','rejected')">Refuser</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("") || `<tr><td colspan="8" style="text-align:center;">Aucune demande d'abonnement.</td></tr>`;
-
-      document.getElementById("statProfiles").textContent = profiles.length;
-      document.getElementById("statWhatsapp").textContent = waCount;
-      document.getElementById("statBookings").textContent = bookings.length;
-      document.getElementById("statSubs").textContent = subs.length;
-
-      const errors = [];
-      if (profilesRes.error) errors.push(`Profils : ${profilesRes.error.message}`);
-      if (contactsRes.error) errors.push(`WhatsApp (profile_contacts) : ${contactsRes.error.message}`);
-      if (bookingsRes.error) errors.push(`Réservations : ${bookingsRes.error.message}`);
-      if (subsRes.error) errors.push(`Abonnements : ${subsRes.error.message}`);
-      if (errors.length) showNotice(notice, `Lecture partielle — ${errors.join(" | ")}`, "err");
-    }
-
-    window.setProfileStatus = async (id, account_status) => {
-      const notice = document.getElementById("adminNotice");
-      const { error } = await sb.from("profiles").update({ account_status }).eq("id", id);
-      if (error) return showNotice(notice, error.message, "err");
-      await sendUserNotification({
-        userId: id,
-        kind: "profile",
-        relatedId: id,
-        title: account_status === "verified" ? "Profil vérifié" : "Profil suspendu",
-        message: account_status === "verified"
-          ? "Votre compte EXCELLENCE HOUSE a été validé par l'administration."
-          : "Votre compte EXCELLENCE HOUSE a été suspendu."
-      });
-      showNotice(notice, `Statut profil mis à jour : ${formatStatusLabel(account_status)}`, "ok");
-      await loadAllData();
-    };
-
-    window.deleteProfile = async (id) => {
-      if (!confirm("Supprimer définitivement ce profil ?")) return;
-      const notice = document.getElementById("adminNotice");
-      const { error } = await sb.from("profiles").delete().eq("id", id);
-      if (error) return showNotice(notice, error.message, "err");
-      showNotice(notice, "Profil supprimé.", "ok");
-      await loadAllData();
-    };
-
-    window.setBookingStatus = async (id, status) => {
-      const notice = document.getElementById("adminNotice");
-      const { data: booking, error } = await sb
-        .from("bookings")
-        .update({ status })
-        .eq("id", id)
-        .select("id, client_id, service_type, booking_date")
-        .single();
-      if (error) return showNotice(notice, error.message, "err");
-      await sendUserNotification({
-        userId: booking?.client_id,
-        kind: "booking",
-        relatedId: id,
-        title: status === "confirmed" ? "Réservation confirmée" : "Réservation annulée",
-        message: `Votre réservation (${booking?.service_type || "service"} • ${booking?.booking_date || ""}) est ${formatStatusLabel(status)}.`
-      });
-      showNotice(notice, `Réservation mise à jour : ${formatStatusLabel(status)}`, "ok");
-      await loadAllData();
-    };
-
-    window.setSubStatus = async (id, status) => {
-      const notice = document.getElementById("adminNotice");
-      const { data: sub, error } = await sb
-        .from("subscription_requests")
-        .update({ status })
-        .eq("id", id)
-        .select("id, client_id, plan_type")
-        .single();
-      if (error) return showNotice(notice, error.message, "err");
-      await sendUserNotification({
-        userId: sub?.client_id,
-        kind: "subscription",
-        relatedId: id,
-        title: status === "approved" ? "Abonnement validé" : "Abonnement refusé",
-        message: `Votre demande d'abonnement (${sub?.plan_type || ""}) est ${formatStatusLabel(status)}.`
-      });
-      showNotice(notice, `Abonnement mis à jour : ${formatStatusLabel(status)}`, "ok");
-      await loadAllData();
-    };
-
     document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const notice = document.getElementById("authNotice");
       const { error } = await sb.auth.signInWithPassword({
         email: document.getElementById("adminEmail").value.trim(),
         password: document.getElementById("adminPassword").value
       });
-      if (error) return showNotice(notice, error.message, "err");
-      await checkAdminAccess();
+      if (error) return showLoginNotice(error.message, "err");
+      await checkAdminAndLoad();
     });
 
-    async function signOutAdmin() {
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
       await sb.auth.signOut();
-      await checkAdminAccess();
-    }
+      document.getElementById("adminDashboard").classList.add("hidden");
+      document.getElementById("adminLoginSection").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+    });
 
-    logoutBtn.addEventListener("click", signOutAdmin);
-    document.getElementById("deniedLogoutBtn").addEventListener("click", signOutAdmin);
-    refreshBtn.addEventListener("click", loadAllData);
+    async function checkAdminAndLoad() {
+      const { data: { session } } = await sb.auth.getSession();
+      const user = session?.user;
+      if (!user) return;
 
-    document.querySelectorAll(".tabs [data-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".tabs [data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-        ["profiles", "bookings", "subs"].forEach((t) => {
-          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      const { data: me } = await sb.from("profiles").select("role").eq("id", user.id).single();
+      if (me?.role !== "admin") {
+        showLoginNotice("Accès refusé : ce compte n'a pas le rôle admin.", "err");
+        return;
+      }
+
+      document.getElementById("adminLoginSection").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+
+      const [profRes, bookRes, subRes, waRes] = await Promise.all([
+        sb.from("profiles").select("*").order("created_at", { ascending: false }),
+        sb.from("bookings").select("*").order("created_at", { ascending: false }),
+        sb.from("subscription_requests").select("*").order("created_at", { ascending: false }),
+        sb.from("profile_contacts").select("profile_id, whatsapp_phone")
+      ]);
+
+      const profiles = profRes.data || [];
+      const bookings = bookRes.data || [];
+      const subs = subRes.data || [];
+      const waMap = new Map((waRes.data || []).map((r) => [r.profile_id, r.whatsapp_phone]));
+
+      document.getElementById("statProfiles").textContent = profiles.length;
+      document.getElementById("statBookings").textContent = bookings.length;
+      document.getElementById("statSubs").textContent = subs.length;
+
+      document.getElementById("profilesTbody").innerHTML = profiles.map((p) => {
+        const wa = waMap.get(p.id) || "—";
+        const digits = wa.replace(/\D/g, "");
+        return `
+          <tr>
+            <td>${esc(p.display_name)}</td>
+            <td>${esc(p.city)}</td>
+            <td>${esc(p.role)}</td>
+            <td>
+              <select data-p-status="${esc(p.id)}">
+                <option value="pending" ${p.account_status === "pending" ? "selected" : ""}>pending</option>
+                <option value="verified" ${p.account_status === "verified" ? "selected" : ""}>verified</option>
+                <option value="suspended" ${p.account_status === "suspended" ? "selected" : ""}>suspended</option>
+              </select>
+            </td>
+            <td>${digits ? `<a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/${digits}">${esc(wa)}</a>` : "—"}</td>
+            <td><button type="button" class="btn btn-primary" data-save-p="${esc(p.id)}">Valider</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-save-p]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.saveP;
+          const status = document.querySelector(`[data-p-status="${id}"]`).value;
+          await sb.from("profiles").update({ account_status: status }).eq("id", id);
+          checkAdminAndLoad();
         });
       });
-    });
 
-    checkAdminAccess();
+      document.getElementById("bookingsTbody").innerHTML = bookings.map((b) => `
+        <tr>
+          <td>${esc(b.service_type)}</td>
+          <td>${esc(b.booking_date)}</td>
+          <td>${esc(b.time_slot)}</td>
+          <td>${esc(b.status)}</td>
+          <td>${esc(b.notes || "—")}</td>
+          <td><button type="button" class="btn btn-primary" data-book-ok="${esc(b.id)}">Confirmer</button></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll("[data-book-ok]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await sb.from("bookings").update({ status: "confirmed" }).eq("id", btn.dataset.bookOk);
+          checkAdminAndLoad();
+        });
+      });
+
+      document.getElementById("subsTbody").innerHTML = subs.map((s) => `
+        <tr>
+          <td>${esc(s.plan_type)}</td>
+          <td>${esc(s.amount_fcfa)} FCFA</td>
+          <td>${esc(s.momo_phone)}</td>
+          <td>${esc(s.payment_reference)}</td>
+          <td>${esc(s.status)}</td>
+          <td><button type="button" class="btn btn-primary" data-sub-ok="${esc(s.id)}">Activer</button></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll("[data-sub-ok]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await sb.from("subscription_requests").update({ status: "approved" }).eq("id", btn.dataset.subOk);
+          checkAdminAndLoad();
+        });
+      });
+    }
+
+    checkAdminAndLoad();
   </script>
 </body>
 </html>
