@@ -80,7 +80,7 @@
     }
     .tabs-left { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Vrai tableau à grille lumineuse épaisseur 2px */
+    /* Tableau à grille lumineuse épaisseur 2px */
     .table-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -429,7 +429,10 @@
     }
 
     window.setStatus = async (id, account_status) => {
-      const { error } = await sb.from("profiles").update({ account_status }).eq("id", id);
+      const { error } = await sb.rpc("admin_set_profile_status", {
+        target_profile_id: id,
+        new_status: account_status
+      });
       if (error) return alert(formatErrorFr(error));
       await loadAllData();
     };
