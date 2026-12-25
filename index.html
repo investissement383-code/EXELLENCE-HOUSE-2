@@ -329,12 +329,19 @@
     .pw-row input { flex: 1; }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
 
+    .time-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
     #bookingForm .field {
       min-width: 0;
     }
 
     #bookingForm input[type="date"],
-    #bookingForm input[type="time"] {
+    #bookingForm input[type="time"],
+    #bookingForm select {
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -482,7 +489,14 @@
             </select>
           </div>
           <div class="field"><label>Date</label><input id="bookingDate" type="date" required /></div>
-          <div class="field"><label>Heure</label><input id="bookingTime" type="time" required /></div>
+          <div class="field">
+            <label>Heure</label>
+            <div class="time-row">
+              <select id="bookingHour" aria-label="Heure" required></select>
+              <select id="bookingMinute" aria-label="Minutes" required></select>
+            </div>
+            <input id="bookingTime" type="hidden" required />
+          </div>
           <div class="field"><label>Précisions (optionnel)</label><textarea id="bookingNotes" rows="2"></textarea></div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Réserver &amp; envoyer sur WhatsApp Admin</button>
           <div id="bookingStatus" class="notice hidden"></div>
@@ -495,10 +509,10 @@
           <div class="field">
             <label>Formule d'abonnement</label>
             <select id="subPlan" required>
-              <option value="hebdomadaire">Hebdomadaire — 5 000 FCFA</option>
-              <option value="quinzaine">Quinzaine — 9 000 FCFA</option>
-              <option value="mensuel">Mensuel — 15 000 FCFA</option>
-              <option value="annuel">Annuel — 120 000 FCFA</option>
+              <option value="hebdomadaire">Hebdomadaire — 3 500 FCFA</option>
+              <option value="quinzaine">Quinzaine — 6 000 FCFA</option>
+              <option value="mensuel">Mensuel — 9 000 FCFA</option>
+              <option value="annuel">Annuel — 80 000 FCFA</option>
             </select>
           </div>
           <div class="field"><label>Numéro MoMo utilisé</label><input id="subMomo" type="tel" required placeholder="01XXXXXXXX" /></div>
@@ -613,7 +627,7 @@
         <p class="muted">Les demandes enregistrées dans <code>bookings</code> sont transmises à l'administration via WhatsApp (<code>+229 01 66 43 45 49</code>). La disponibilité finale, les tarifs et les modalités d'accueil restent soumis à confirmation administrative.</p>
 
         <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 5 — Abonnements et paiements Mobile Money</h3>
-        <p class="muted">Les formules d'abonnement (hebdomadaire, quinzaine, mensuel, annuel) sont réglées via Mobile Money vers le numéro administratif (<code>01 66 43 45 49</code>) et enregistrées avec leur référence dans <code>subscription_requests</code>. L'activation dépend de la validation de la transaction.</p>
+        <p class="muted">Les formules d'abonnement (hebdomadaire : 3 500 FCFA, quinzaine : 6 000 FCFA, mensuel : 9 000 FCFA, annuel : 80 000 FCFA) sont réglées via Mobile Money vers le numéro administratif (<code>01 66 43 45 49</code>) et enregistrées avec leur référence dans <code>subscription_requests</code>. L'activation dépend de la validation de la transaction.</p>
 
         <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 6 — Règles de conduite et modération</h3>
         <p class="muted">Sont interdits : l'usurpation d'identité, les photos non consenties ou illégales, le harcèlement, le contournement malveillant des contrôles d'accès et toute activité illicite. L'administration peut masquer, suspendre ou supprimer un profil.</p>
@@ -750,6 +764,26 @@
           : `Bénin • ${city}`;
       renderProfileGrids();
     });
+
+    // Sélecteur d'heure/minutes sans coupure sur Android
+    const bookingHourSelect = document.getElementById("bookingHour");
+    const bookingMinuteSelect = document.getElementById("bookingMinute");
+    const bookingTimeHidden = document.getElementById("bookingTime");
+    bookingHourSelect.innerHTML = Array.from({ length: 24 }, (_, h) => {
+      const hh = String(h).padStart(2, "0");
+      return `<option value="${hh}">${hh} h</option>`;
+    }).join("");
+    bookingMinuteSelect.innerHTML = ["00", "15", "30", "45"]
+      .map((mm) => `<option value="${mm}">${mm} min</option>`)
+      .join("");
+    function syncBookingTime() {
+      bookingTimeHidden.value = `${bookingHourSelect.value}:${bookingMinuteSelect.value}`;
+    }
+    bookingHourSelect.value = "16";
+    bookingMinuteSelect.value = "30";
+    syncBookingTime();
+    bookingHourSelect.addEventListener("change", syncBookingTime);
+    bookingMinuteSelect.addEventListener("change", syncBookingTime);
 
     const loginForm = document.getElementById("loginForm");
     const signupForm = document.getElementById("signupForm");
@@ -1220,11 +1254,12 @@
 
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      syncBookingTime();
       const st = document.getElementById("bookingStatus");
       if (!currentUser) return setNotice(st, "Connectez-vous pour réserver.", "err");
       const service = document.getElementById("bookingService").value;
       const date = document.getElementById("bookingDate").value;
-      const time = document.getElementById("bookingTime").value;
+      const time = bookingTimeHidden.value;
       const notes = document.getElementById("bookingNotes").value.trim();
 
       const { error } = await sb.from("bookings").insert({
@@ -1244,7 +1279,7 @@
       const st = document.getElementById("subStatus");
       if (!currentUser) return setNotice(st, "Connectez-vous pour demander un abonnement.", "err");
       const plan = document.getElementById("subPlan").value;
-      const prices = { hebdomadaire: 5000, quinzaine: 9000, mensuel: 15000, annuel: 120000 };
+      const prices = { hebdomadaire: 3500, quinzaine: 6000, mensuel: 9000, annuel: 80000 };
       const momo = document.getElementById("subMomo").value.trim();
       const ref = document.getElementById("subRef").value.trim();
 
