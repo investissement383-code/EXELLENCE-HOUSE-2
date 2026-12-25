@@ -103,7 +103,7 @@
       flex-wrap: wrap;
       justify-content: flex-end;
       min-width: 0;
-      max-width: 56%;
+      max-width: 58%;
     }
 
     .city-select {
@@ -119,7 +119,7 @@
     }
 
     #authBadge {
-      max-width: 170px;
+      max-width: 155px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -189,6 +189,12 @@
       border-color: var(--gold);
       color: #facc15;
       letter-spacing: 0.04em;
+    }
+
+    .btn-danger {
+      border-color: var(--err);
+      color: #fecaca;
+      background: rgba(224, 82, 82, 0.14);
     }
 
     .hero-card {
@@ -357,7 +363,7 @@
       .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .brand-title { font-size: 14px; }
       .city-select { min-width: 98px; font-size: 12px; }
-      #authBadge { max-width: 135px; }
+      #authBadge { max-width: 125px; }
     }
   </style>
 </head>
@@ -378,6 +384,7 @@
         <select id="headerCitySelect" class="city-select" aria-label="Choisir la ville"></select>
         <button type="button" id="installAppBtn" class="btn btn-primary btn-sm hidden">Installer</button>
         <span id="authBadge" class="muted">Invité</span>
+        <button type="button" id="headerLogoutBtn" class="btn btn-danger btn-sm hidden">Déconnexion</button>
       </div>
     </header>
 
@@ -509,7 +516,7 @@
             </div>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Se connecter</button>
-          <button type="button" id="logoutBtn" class="btn hidden" style="width:100%; margin-top:8px;">Se déconnecter</button>
+          <button type="button" id="logoutBtn" class="btn btn-danger hidden" style="width:100%; margin-top:8px;">Se déconnecter</button>
           <div id="loginStatus" class="notice hidden"></div>
         </form>
 
@@ -752,14 +759,14 @@
       const photo = (isEscort ? publicStorageUrl("full-body-photos", p.full_photo_path) : "")
         || publicStorageUrl("avatars", p.avatar_path);
       const contactMsg = encodeURIComponent(
-        `Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le profil : ${p.display_name} (${p.role}, ${p.city}).`
+        `Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec le profil : ${p.display_name || "—"} (${p.role || "membre"}, ${p.city || "—"}).`
       );
       document.getElementById("modalBody").innerHTML = `
         ${photo ? `<img src="${escapeHtml(photo)}" alt="" style="width:100%;max-height:70vh;object-fit:contain;background:var(--surface);border-radius:12px;border:2px solid var(--blue-bright);margin-bottom:10px;" />` : ""}
         <h3 style="margin:0 0 6px;color:var(--blue-bright);">${escapeHtml(p.display_name ?? "—")}</h3>
         <div class="muted">Ville : ${escapeHtml(p.city ?? "—")} • Rôle : ${escapeHtml(p.role ?? "—")} • Statut : ${escapeHtml(p.account_status ?? "pending")}</div>
         <div class="muted" style="margin-top:6px;">WhatsApp : <em>Masqué (réservé à l'administration)</em></div>
-        ${isEscort ? `<a class="btn btn-primary" style="width:100%;margin-top:12px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${contactMsg}">Entrer en contact (via Admin)</a>` : ""}
+        <a class="btn btn-primary" style="width:100%;margin-top:12px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${contactMsg}">Entrer en contact (via Admin)</a>
       `;
       document.getElementById("profileModal").classList.remove("hidden");
     }
@@ -771,26 +778,27 @@
       const girls = filtered.filter((p) => GIRL_ROLES.has(p.role));
       document.getElementById("homeGirlsGrid").innerHTML = (girls.length ? girls : filtered).map((p) => {
         const img = publicStorageUrl("full-body-photos", p.full_photo_path) || publicStorageUrl("avatars", p.avatar_path);
+        const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name || "—"} (${p.role || "membre"}, ${p.city || "—"}).`);
         return `
           <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
             ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card-placeholder">EXCELLENCE HOUSE</div>`}
             <strong>${escapeHtml(p.display_name ?? "—")}</strong>
             <div class="muted">${escapeHtml(p.city ?? "—")} • ${escapeHtml(p.role ?? "—")}</div>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${msg}">Entrer en contact</a>
           </div>
         `;
       }).join("") || `<div class="muted" style="text-align:center;">Aucun profil inscrit pour le moment.</div>`;
 
       document.getElementById("membersGrid").innerHTML = filtered.map((p) => {
         const img = publicStorageUrl("avatars", p.avatar_path) || publicStorageUrl("full-body-photos", p.full_photo_path);
-        const isEscort = ESCORT_ROLES.has(p.role);
-        const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name} (${p.role}, ${p.city}).`);
+        const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name || "—"} (${p.role || "membre"}, ${p.city || "—"}).`);
         return `
           <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
             ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card-placeholder">EXCELLENCE HOUSE</div>`}
             <strong>${escapeHtml(p.display_name ?? "—")}</strong>
             <div class="muted">${escapeHtml(p.city ?? "—")} • ${escapeHtml(p.role ?? "—")}</div>
             <div class="muted">WhatsApp : Masqué</div>
-            ${isEscort ? `<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${msg}">Entrer en contact</a>` : ""}
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${msg}">Entrer en contact</a>
           </div>
         `;
       }).join("") || `<div class="muted" style="text-align:center;">Aucun membre.</div>`;
@@ -809,6 +817,14 @@
       if (error) return;
       allProfilesCache = data || [];
       renderProfileGrids();
+    }
+
+    async function performLogout() {
+      await sb.auth.signOut();
+      currentUser = null;
+      currentProfile = null;
+      await syncSession();
+      switchTab("home");
     }
 
     function renderMyProfile() {
@@ -863,6 +879,10 @@
           <div id="avatarStatus" class="notice hidden"></div>
         </form>
 
+        <div style="max-width:440px;margin:12px auto 0;">
+          <button type="button" id="profileLogoutBtn" class="btn btn-danger" style="width:100%;">Se déconnecter</button>
+        </div>
+
         ${isEscort ? `
           <div style="margin-top:18px;text-align:center;">
             <strong>Photo complète</strong><br />
@@ -873,6 +893,8 @@
           </div>
         ` : ""}
       `;
+
+      document.getElementById("profileLogoutBtn")?.addEventListener("click", performLogout);
 
       const avatarInput = document.getElementById("newAvatarFile");
       avatarInput.addEventListener("change", () => {
@@ -952,9 +974,8 @@
       switchTab("profile");
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await sb.auth.signOut();
-    });
+    document.getElementById("logoutBtn").addEventListener("click", performLogout);
+    document.getElementById("headerLogoutBtn").addEventListener("click", performLogout);
 
     signupForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1041,6 +1062,7 @@
       setNotice(st, "Inscription réussie et numéro WhatsApp enregistré.", "ok");
       await syncSession();
       await loadProfiles();
+      switchTab("profile");
     });
 
     document.getElementById("sendOtpBtn").addEventListener("click", async () => {
@@ -1111,15 +1133,21 @@
       currentUser = session?.user || null;
       const badge = document.getElementById("authBadge");
       const logoutBtn = document.getElementById("logoutBtn");
+      const headerLogoutBtn = document.getElementById("headerLogoutBtn");
+
       if (!currentUser) {
         currentProfile = null;
         badge.textContent = "Invité";
         logoutBtn.classList.add("hidden");
+        headerLogoutBtn?.classList.add("hidden");
         renderMyProfile();
         return;
       }
+
       badge.textContent = currentUser.email;
       logoutBtn.classList.remove("hidden");
+      headerLogoutBtn?.classList.remove("hidden");
+
       const { data, error } = await sb
         .from("profiles")
         .select("*")
