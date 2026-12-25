@@ -517,7 +517,7 @@
           </div>
           <div class="field"><label>Numéro MoMo utilisé</label><input id="subMomo" type="tel" required placeholder="01XXXXXXXX" /></div>
           <div class="field"><label>Référence de transaction MoMo</label><input id="subRef" type="text" required placeholder="TX-..." /></div>
-          <button type="submit" class="btn btn-gold" style="width:100%;">Enregistrer la demande d'abonnement</button>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Enregistrer &amp; envoyer sur WhatsApp Admin</button>
           <div id="subStatus" class="notice hidden"></div>
         </form>
       </div>
@@ -1289,14 +1289,20 @@
       if (!currentUser) return setNotice(st, "Connectez-vous pour demander un abonnement.", "err");
       const plan = document.getElementById("subPlan").value;
       const prices = { hebdomadaire: 5000, quinzaine: 9000, mensuel: 15000, annuel: 120000 };
+      const amount = prices[plan];
       const momo = document.getElementById("subMomo").value.trim();
       const ref = document.getElementById("subRef").value.trim();
 
       const { error } = await sb.from("subscription_requests").insert({
-        client_id: currentUser.id, plan_type: plan, amount_fcfa: prices[plan], momo_phone: momo, payment_reference: ref
+        client_id: currentUser.id, plan_type: plan, amount_fcfa: amount, momo_phone: momo, payment_reference: ref
       });
       if (error) return setNotice(st, error.message, "err");
-      setNotice(st, "Demande d'abonnement envoyée à l'administration.", "ok");
+
+      const msg = encodeURIComponent(
+        `Nouvelle demande d'abonnement EXCELLENCE HOUSE :\nClient : ${getUserLabel()}\nFormule : ${plan} (${amount} FCFA)\nNuméro MoMo : ${momo}\nRéférence : ${ref}`
+      );
+      window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
+      setNotice(st, "Demande d'abonnement enregistrée et transmise sur WhatsApp Admin.", "ok");
     });
 
     async function syncSession() {
