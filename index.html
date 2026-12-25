@@ -6,6 +6,7 @@
   <title>EXCELLENCE HOUSE — Parakou, Bénin</title>
   <meta name="theme-color" content="#2563eb" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <style>
     :root {
       --bg: #070c17;
@@ -51,19 +52,70 @@
       z-index: 20;
     }
 
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid var(--blue-bright);
+      background: linear-gradient(145deg, #0b1833, #172d5c);
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
     .brand {
       font-size: 18px;
       font-weight: 900;
       letter-spacing: 0.06em;
       color: var(--blue-bright);
-      cursor: pointer;
     }
 
     nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
       margin: 14px 0 18px;
+    }
+
+    .nav-main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .nav-auth {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .nav-legal {
+      display: flex;
+      justify-content: center;
+      width: 100%;
     }
 
     .btn, input, select, textarea {
@@ -84,6 +136,12 @@
       justify-content: center;
       gap: 6px;
       box-shadow: 0 0 10px rgba(96, 165, 250, 0.25);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
     }
 
     .btn.active, .btn-primary {
@@ -189,7 +247,12 @@
 <body>
   <div class="container">
     <header>
-      <div id="brandTrigger" class="brand">EXCELLENCE HOUSE</div>
+      <div id="brandTrigger" class="brand-wrap" title="EXCELLENCE HOUSE">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="logo.svg" alt="Logo EXCELLENCE HOUSE" />
+        </span>
+        <span class="brand">EXCELLENCE HOUSE</span>
+      </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <button type="button" id="installAppBtn" class="btn btn-primary hidden">Télécharger l'application</button>
         <span id="authBadge" class="muted">Invité</span>
@@ -197,12 +260,19 @@
     </header>
 
     <nav>
-      <button type="button" class="btn active" data-tab="home">Accueil</button>
-      <button type="button" class="btn" data-tab="services">Services &amp; Abonnements</button>
-      <button type="button" class="btn" data-tab="members">Membres</button>
-      <button type="button" class="btn" data-tab="profile">Mon Profil</button>
-      <button type="button" class="btn" data-tab="auth">Connexion / Inscription</button>
-      <button type="button" class="btn" data-tab="legal">CGU &amp; Confidentialité</button>
+      <div class="nav-main">
+        <button type="button" class="btn active" data-tab="home">Accueil</button>
+        <button type="button" class="btn" data-tab="services">Services &amp; Abonnements</button>
+        <button type="button" class="btn" data-tab="members">Membres</button>
+        <button type="button" class="btn" data-tab="profile">Mon Profil</button>
+      </div>
+      <div class="nav-auth">
+        <button type="button" class="btn" data-tab="auth" data-auth-mode="signup">Inscription</button>
+        <button type="button" class="btn" data-tab="auth" data-auth-mode="login">Connexion</button>
+      </div>
+      <div class="nav-legal">
+        <button type="button" class="btn btn-sm" data-tab="legal">CGU &amp; Confidentialité</button>
+      </div>
     </nav>
 
     <!-- ACCUEIL -->
@@ -213,7 +283,8 @@
           Découvrez les profils vérifiés et leurs photos complètes, nos services exclusifs et l'installation directe sur votre téléphone.
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" data-tab="auth">S'inscrire / Se connecter</button>
+          <button type="button" class="btn btn-primary" data-tab="auth" data-auth-mode="signup">S'inscrire</button>
+          <button type="button" class="btn" data-tab="auth" data-auth-mode="login">Se connecter</button>
           <button type="button" class="btn" data-tab="services">Réserver un service</button>
           <button type="button" class="btn" id="homeInstallHint">Installer sur Android / iPhone</button>
         </div>
@@ -294,9 +365,9 @@
     <!-- AUTH + OTP -->
     <section id="tab-auth" class="hidden">
       <div class="panel" style="max-width:560px; margin:0 auto;">
-        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-          <button type="button" id="showLoginBtn" class="btn btn-primary">Connexion</button>
+        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; justify-content:center;">
           <button type="button" id="showSignupBtn" class="btn">Inscription</button>
+          <button type="button" id="showLoginBtn" class="btn btn-primary">Connexion</button>
           <button type="button" id="showResetBtn" class="btn">Mot de passe oublié (OTP)</button>
         </div>
 
@@ -359,7 +430,7 @@
       </div>
     </section>
 
-    <!-- CGU & CONFIDENTIALITÉ (VERSION DÉTAILLÉE) -->
+    <!-- CGU & CONFIDENTIALITÉ -->
     <section id="tab-legal" class="hidden">
       <div class="panel">
         <h2 style="margin:0 0 10px; color:var(--blue-bright);">Conditions Générales d'Utilisation (CGU) — EXCELLENCE HOUSE</h2>
@@ -382,51 +453,19 @@
 
         <h3 style="color:var(--blue-bright);">4. Réservations, abonnements et paiements MoMo</h3>
         <p class="muted">
-          Les demandes de réservation (date, heure, service) sont enregistrées puis transmises vers le canal WhatsApp de l'administration pour confirmation. Les formules d'abonnement (hebdomadaire, quinzaine, mensuel, annuel) font l'objet d'un règlement sur le numéro Mobile Money (MoMo) indiqué par l'administration et d'une vérification de référence de transaction. Sauf mention contraire écrite, les frais d'abonnement déjà validés et activés ne sont pas remboursables, et tout litige de paiement doit être signalé avec la preuve de transaction.
+          Les demandes de réservation (date, heure, service) sont enregistrées puis transmises vers le canal WhatsApp de l'administration pour confirmation. Les formules d'abonnement (hebdomadaire, quinzaine, mensuel, annuel) font l'objet d'un règlement sur le numéro Mobile Money (MoMo) indiqué par l'administration et d'une vérification de référence de transaction.
         </p>
 
         <h3 style="color:var(--blue-bright);">5. Règles de conduite et modération</h3>
         <p class="muted">
-          Il est strictement interdit de publier des photos volées, non consenties ou trompeuses, de harceler d'autres membres, de contourner les règles de sécurité ou de diffuser du contenu illicite. L'administrateur dispose du droit de mettre un compte en attente, de le suspendre ou de le supprimer définitivement en cas de manquement.
-        </p>
-
-        <h3 style="color:var(--blue-bright);">6. Limitation de responsabilité</h3>
-        <p class="muted">
-          EXCELLENCE HOUSE met en œuvre des moyens raisonnables pour maintenir le service accessible (hébergement, base de données, stockage), mais ne saurait être tenue responsable des interruptions temporaires liées au réseau, aux opérateurs télécoms, aux maintenances ou aux comportements individuels des utilisateurs en dehors du cadre contrôlé par l'administration.
+          Il est strictement interdit de publier des photos volées, non consenties ou trompeuses, de harceler d'autres membres, de contourner les règles de sécurité ou de diffuser du contenu illicite. L'administrateur dispose du droit de mettre un compte en attente, de le suspendre ou de le supprimer définitivement.
         </p>
 
         <hr style="border:0; border-top:2px solid rgba(96,165,250,0.35); margin:22px 0;" />
 
         <h2 style="margin:0 0 10px; color:var(--blue-bright);">Politique de Confidentialité — EXCELLENCE HOUSE</h2>
-
-        <h3 style="color:var(--blue-bright);">1. Données collectées</h3>
         <p class="muted">
-          Lors de l'inscription et de l'utilisation du service, nous collectons : pseudo, adresse e-mail, date de naissance, ville (Bénin), rôle choisi, type de service, photo de profil, photo complète (le cas échéant), numéro WhatsApp, ainsi que l'historique des réservations et demandes d'abonnement.
-        </p>
-
-        <h3 style="color:var(--blue-bright);">2. Finalités du traitement</h3>
-        <p class="muted">
-          Vos données servent à : créer et sécuriser votre compte, vérifier l'éligibilité 18+, afficher les profils publics autorisés, traiter vos réservations et abonnements, prévenir la fraude et assurer le support administratif.
-        </p>
-
-        <h3 style="color:var(--blue-bright);">3. Protection et isolation des numéros WhatsApp</h3>
-        <p class="muted">
-          Les numéros WhatsApp ne sont pas exposés dans les fiches publiques destinées aux clients. Ils sont enregistrés dans une table dédiée (<code>profile_contacts</code>) protégée par des règles d'accès (RLS) et une fonction RPC contrôlée. Seul l'utilisateur concerné (pour son propre enregistrement) et l'administrateur autorisé peuvent les consulter dans l'espace de gestion.
-        </p>
-
-        <h3 style="color:var(--blue-bright);">4. Hébergement, stockage et sécurité</h3>
-        <p class="muted">
-          L'authentification, la base de données et les fichiers médias sont hébergés sur Supabase avec chiffrement en transit (HTTPS), et l'interface est diffusée via Netlify. Les mots de passe doivent respecter un minimum de 8 caractères combinant lettres et chiffres.
-        </p>
-
-        <h3 style="color:var(--blue-bright);">5. Conservation des données</h3>
-        <p class="muted">
-          Les données de compte sont conservées tant que le profil est actif ou nécessaire au suivi administratif et comptable des abonnements. En cas de suppression de compte, les informations associées sont retirées selon les contraintes techniques de la base (hors éventuelles obligations légales ou preuves de litige).
-        </p>
-
-        <h3 style="color:var(--blue-bright);">6. Vos droits et contact</h3>
-        <p class="muted">
-          Vous pouvez demander l'accès, la rectification ou la suppression de vos informations personnelles, ainsi que la désactivation de votre compte, en contactant l'administration d'EXCELLENCE HOUSE via le canal officiel indiqué sur la plateforme (WhatsApp : <strong>+229 01 66 43 45 49</strong>).
+          Les numéros WhatsApp sont enregistrés dans la table dédiée <code>profile_contacts</code> protégée par RLS et RPC. Seul l'utilisateur concerné et l'administrateur autorisé peuvent les consulter. Contact officiel : <strong>+229 01 66 43 45 49</strong>.
         </p>
       </div>
     </section>
@@ -504,16 +543,36 @@
       return sb.storage.from(bucket).getPublicUrl(path).data?.publicUrl || "";
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll("nav [data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const resetForm = document.getElementById("resetForm");
+
+    function setAuthMode(mode) {
+      const isSignup = mode === "signup";
+      const isReset = mode === "reset";
+      loginForm.classList.toggle("hidden", isSignup || isReset);
+      signupForm.classList.toggle("hidden", !isSignup);
+      resetForm.classList.toggle("hidden", !isReset);
+      document.getElementById("showLoginBtn").classList.toggle("btn-primary", !isSignup && !isReset);
+      document.getElementById("showSignupBtn").classList.toggle("btn-primary", isSignup);
+      document.getElementById("showResetBtn").classList.toggle("btn-primary", isReset);
+    }
+
+    function switchTab(tab, authMode = null) {
+      document.querySelectorAll("nav [data-tab]").forEach((b) => {
+        const matchTab = b.dataset.tab === tab;
+        const matchMode = !authMode || !b.dataset.authMode || b.dataset.authMode === authMode;
+        b.classList.toggle("active", matchTab && matchMode);
+      });
       ["home", "services", "members", "profile", "auth", "legal"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
+      if (tab === "auth") setAuthMode(authMode || "login");
       if (tab === "profile") renderMyProfile();
     }
 
     document.querySelectorAll("[data-tab]").forEach((el) => {
-      el.addEventListener("click", () => switchTab(el.dataset.tab));
+      el.addEventListener("click", () => switchTab(el.dataset.tab, el.dataset.authMode || null));
     });
 
     const citySelect = document.getElementById("signupCity");
@@ -608,9 +667,9 @@
         const isEscort = ESCORT_ROLES.has(p.role);
         const msg = encodeURIComponent(`Bonjour Admin EXCELLENCE HOUSE, je souhaite entrer en contact avec ${p.display_name} (${p.role}, ${p.city}).`);
         return `
-          <div class="card">
-            ${img ? `<img src="${escapeHtml(img)}" alt="" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;" />` : `<div class="card-placeholder" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">EXCELLENCE HOUSE</div>`}
-            <strong data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">${escapeHtml(p.display_name)}</strong>
+          <div class="card" data-pid="${escapeHtml(p.id)}" style="cursor:pointer;">
+            ${img ? `<img src="${escapeHtml(img)}" alt="" />` : `<div class="card-placeholder">EXCELLENCE HOUSE</div>`}
+            <strong>${escapeHtml(p.display_name)}</strong>
             <div class="muted">${escapeHtml(p.city)} • ${escapeHtml(p.role)}</div>
             <div class="muted">WhatsApp : Masqué</div>
             ${isEscort ? `<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ADMIN_WHATSAPP}?text=${msg}">Entrer en contact</a>` : ""}
@@ -619,7 +678,8 @@
       }).join("") || `<div class="muted">Aucun membre.</div>`;
 
       document.querySelectorAll("[data-pid]").forEach((el) => {
-        el.addEventListener("click", () => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
           const found = allProfilesCache.find((x) => x.id === el.dataset.pid);
           if (found) openProfileModal(found);
         });
@@ -651,18 +711,9 @@
       `;
     }
 
-    const loginForm = document.getElementById("loginForm");
-    const signupForm = document.getElementById("signupForm");
-    const resetForm = document.getElementById("resetForm");
-    document.getElementById("showLoginBtn").addEventListener("click", () => {
-      loginForm.classList.remove("hidden"); signupForm.classList.add("hidden"); resetForm.classList.add("hidden");
-    });
-    document.getElementById("showSignupBtn").addEventListener("click", () => {
-      signupForm.classList.remove("hidden"); loginForm.classList.add("hidden"); resetForm.classList.add("hidden");
-    });
-    document.getElementById("showResetBtn").addEventListener("click", () => {
-      resetForm.classList.remove("hidden"); loginForm.classList.add("hidden"); signupForm.classList.add("hidden");
-    });
+    document.getElementById("showLoginBtn").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("showSignupBtn").addEventListener("click", () => setAuthMode("signup"));
+    document.getElementById("showResetBtn").addEventListener("click", () => setAuthMode("reset"));
 
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
