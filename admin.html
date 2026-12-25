@@ -74,7 +74,11 @@
     }
     .notice.ok { border-color: var(--ok); color: #a7f3d0; }
     .notice.err { border-color: var(--err); color: #fecaca; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+      align-items: center; justify-content: space-between;
+    }
+    .tabs-left { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* Vrai tableau à grille lumineuse épaisseur 2px */
     .table-wrap {
@@ -85,7 +89,7 @@
     }
     table.glow-grid {
       width: 100%;
-      min-width: 780px;
+      min-width: 820px;
       border-collapse: collapse;
       border: 2px solid var(--blue-glow);
       font-size: 13px;
@@ -156,9 +160,12 @@
 
     <div id="dashboardCard" class="panel hidden">
       <div class="tabs">
-        <button type="button" class="btn btn-primary" data-section="profiles">Profils &amp; WhatsApp</button>
-        <button type="button" class="btn" data-section="bookings">Réservations</button>
-        <button type="button" class="btn" data-section="subs">Abonnements</button>
+        <div class="tabs-left">
+          <button type="button" class="btn btn-primary" data-section="profiles">Profils &amp; WhatsApp</button>
+          <button type="button" class="btn" data-section="bookings">Réservations</button>
+          <button type="button" class="btn" data-section="subs">Abonnements</button>
+        </div>
+        <button type="button" id="refreshBtn" class="btn btn-sm">Actualiser</button>
       </div>
 
       <div id="sec-profiles" class="table-wrap">
@@ -220,6 +227,7 @@
     const dashboardCard = document.getElementById("dashboardCard");
     const loginNotice = document.getElementById("loginNotice");
     const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
 
     function showNotice(msg, type = "") {
       loginNotice.textContent = msg;
@@ -266,12 +274,12 @@
     }
 
     function getService(p) {
-      const val = (p?.service || p?.service_type || p?.role || "").trim();
+      const val = (p?.service_type || p?.service || p?.role || "").trim();
       return val || "—";
     }
 
     function getWhatsApp(c) {
-      return (c?.whatsapp || c?.whatsapp_phone || c?.phone || "").trim();
+      return (c?.whatsapp_number || c?.whatsapp || c?.whatsapp_phone || c?.phone || "").trim();
     }
 
     document.querySelectorAll("[data-section]").forEach((btn) => {
@@ -296,10 +304,7 @@
 
       if (!prof || prof.role !== "admin") {
         await sb.auth.signOut();
-        showNotice(
-          `Accès refusé (id=${userId}, role=${prof?.role ?? "aucun"}).`,
-          "err"
-        );
+        showNotice(`Accès refusé (id=${userId}, role=${prof?.role ?? "aucun"}).`, "err");
         return false;
       }
 
@@ -336,6 +341,14 @@
       showNotice("Déconnecté.", "ok");
     });
 
+    refreshBtn.addEventListener("click", async () => {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "Chargement...";
+      await loadAllData();
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "Actualiser";
+    });
+
     async function loadContactsSafe() {
       const rpcRes = await sb.rpc("admin_list_profile_contacts");
       if (!rpcRes.error && Array.isArray(rpcRes.data)) {
@@ -366,15 +379,16 @@
       }
 
       const contactMap = new Map(
-        (contacts || []).map((c) => [c.profile_id || c.id, getWhatsApp(c)])
+        (contacts || []).map((c) => [String(c.profile_id || c.id || ""), getWhatsApp(c)])
       );
 
       document.getElementById("profilesTbody").innerHTML = (profiles || []).map((p) => {
-        const wa = contactMap.get(p.id) || getWhatsApp(p) || "—";
-        const waHref = wa !== "—" ? `https://wa.me/${esc(wa.replace(/[^\d]/g, ""))}` : "";
+        const wa = contactMap.get(String(p.id)) || getWhatsApp(p) || "";
+        const digits = wa.replace(/[^\d]/g, "");
+        const waHref = digits ? `https://wa.me/${digits}` : "";
         const waHtml = waHref
           ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" style="color:#93c5fd; text-decoration:underline;">${esc(wa)}</a>`
-          : esc(wa);
+          : "—";
         return `
           <tr>
             <td><strong>${esc(getPseudo(p))}</strong></td>
