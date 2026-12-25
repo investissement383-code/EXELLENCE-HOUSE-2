@@ -124,6 +124,8 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
     }
 
     nav {
@@ -362,8 +364,10 @@
     @media (max-width: 540px) {
       .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .brand-title { font-size: 14px; }
-      .city-select { min-width: 98px; font-size: 12px; }
-      #authBadge { max-width: 125px; }
+      .header-right { max-width: 62%; gap: 4px; }
+      .city-select { min-width: 92px; padding: 6px 8px; font-size: 12px; }
+      .btn-sm { padding: 6px 8px; font-size: 11px; }
+      #authBadge { max-width: 110px; font-size: 11px; }
     }
   </style>
 </head>
@@ -575,7 +579,7 @@
     </section>
   </div>
 
-  <!-- MODALE DÉTAIL PROFIL -->
+  <!-- MODALE DÉTAIL PROFIL / INSTALLATION -->
   <div id="profileModal" class="modal hidden">
     <div class="panel modal-box">
       <div id="modalBody"></div>
@@ -609,6 +613,8 @@
     const GIRL_ROLES = new Set(["escorte_fille", "bizzi_girl"]);
 
     let deferredPrompt = null;
+    let isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    let isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     let currentUser = null;
     let currentProfile = null;
     let allProfilesCache = [];
@@ -625,6 +631,12 @@
       el.textContent = msg;
       el.className = `notice ${type}`.trim();
       el.classList.remove("hidden");
+    }
+
+    function getUserLabel() {
+      if (!currentUser) return "Invité";
+      const pseudo = (currentProfile?.display_name || currentUser.user_metadata?.display_name || "").trim();
+      return pseudo || "Membre";
     }
 
     function computeAge(dateStr) {
@@ -723,23 +735,61 @@
       }
     });
 
+    function refreshInstallUi() {
+      const btn = document.getElementById("installAppBtn");
+      const homeBtn = document.getElementById("homeInstallHint");
+      if (isStandalone) {
+        btn?.classList.add("hidden");
+        if (homeBtn) homeBtn.textContent = "Application déjà installée";
+        return;
+      }
+      if (deferredPrompt) {
+        btn?.classList.remove("hidden");
+        if (homeBtn) homeBtn.textContent = "Installer l'application maintenant";
+      } else if (isIosSafari) {
+        btn?.classList.remove("hidden");
+        if (homeBtn) homeBtn.textContent = "Installer sur iPhone (Partager → Écran d'accueil)";
+      }
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      document.getElementById("installAppBtn").classList.remove("hidden");
+      refreshInstallUi();
     });
 
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      isStandalone = true;
+      refreshInstallUi();
+    });
+
+    function openInstallGuideModal() {
+      document.getElementById("modalBody").innerHTML = `
+        <h3 style="margin:0 0 8px;color:var(--blue-bright);">Installer EXCELLENCE HOUSE</h3>
+        <p class="muted"><strong>Android / Chrome :</strong> ouvrez le menu ⋮ puis <em>Installer l'application</em> (si le prompt direct n'apparaît pas, vérifiez que <code>manifest.json</code> et <code>sw.js</code> renvoient 200 avec icônes PNG 192×192 et 512×512).</p>
+        <p class="muted"><strong>iPhone / Safari :</strong> appuyez sur <em>Partager</em> puis <em>Sur l'écran d'accueil</em>.</p>
+      `;
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
     async function triggerInstall() {
+      if (isStandalone) return;
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      } else {
-        alert("Sur Android : menu du navigateur → 'Installer l'application'. Sur iPhone : Partager → 'Sur l'écran d'accueil'.");
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === "accepted") {
+          deferredPrompt = null;
+        }
+        refreshInstallUi();
+        return;
       }
+      openInstallGuideModal();
     }
+
     document.getElementById("installAppBtn").addEventListener("click", triggerInstall);
     document.getElementById("homeInstallHint").addEventListener("click", triggerInstall);
+    refreshInstallUi();
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -834,8 +884,7 @@
         return;
       }
       const p = currentProfile || {
-        display_name: currentUser.user_metadata?.display_name || currentUser.email,
-        email: currentUser.email,
+        display_name: currentUser.user_metadata?.display_name || getUserLabel(),
         city: currentUser.user_metadata?.city || "—",
         role: currentUser.user_metadata?.role || "client",
         account_status: "pending",
@@ -855,8 +904,7 @@
           </div>
 
           <div style="text-align:left;width:100%;max-width:440px;">
-            <div><strong>Pseudo :</strong> ${escapeHtml(p.display_name ?? "—")}</div>
-            <div><strong>E-mail :</strong> ${escapeHtml(p.email || currentUser.email)}</div>
+            <div><strong>Pseudo :</strong> ${escapeHtml(p.display_name || getUserLabel())}</div>
             <div><strong>Ville :</strong> ${escapeHtml(p.city ?? "—")}</div>
             <div><strong>Rôle :</strong> ${escapeHtml(p.role ?? "—")}</div>
             <div><strong>Statut :</strong> ${escapeHtml(p.account_status ?? "pending")}</div>
@@ -1105,7 +1153,7 @@
       if (error) return setNotice(st, error.message, "err");
 
       const msg = encodeURIComponent(
-        `Nouvelle réservation EXCELLENCE HOUSE :\nService : ${service}\nDate : ${date}\nHeure : ${time}\nClient : ${currentProfile?.display_name || currentUser.email}\nNote : ${notes || "—"}`
+        `Nouvelle réservation EXCELLENCE HOUSE :\nService : ${service}\nDate : ${date}\nHeure : ${time}\nClient : ${getUserLabel()}\nNote : ${notes || "—"}`
       );
       window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
       setNotice(st, "Réservation enregistrée et transmise sur WhatsApp.", "ok");
@@ -1138,15 +1186,12 @@
       if (!currentUser) {
         currentProfile = null;
         badge.textContent = "Invité";
+        badge.title = "";
         logoutBtn.classList.add("hidden");
         headerLogoutBtn?.classList.add("hidden");
         renderMyProfile();
         return;
       }
-
-      badge.textContent = currentUser.email;
-      logoutBtn.classList.remove("hidden");
-      headerLogoutBtn?.classList.remove("hidden");
 
       const { data, error } = await sb
         .from("profiles")
@@ -1155,6 +1200,11 @@
         .maybeSingle();
       if (error) console.error("Erreur lecture profil:", error.message);
       currentProfile = data || null;
+
+      badge.textContent = getUserLabel();
+      badge.title = currentUser.email || "";
+      logoutBtn.classList.remove("hidden");
+      headerLogoutBtn?.classList.remove("hidden");
       renderMyProfile();
     }
 
