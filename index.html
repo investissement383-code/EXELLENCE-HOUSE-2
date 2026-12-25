@@ -826,14 +826,19 @@
         avatar_path: "",
         full_photo_path: ""
       };
-      const avatar = publicStorageUrl("avatars", p.avatar_path);
-      const full = publicStorageUrl("full-body-photos", p.full_photo_path);
+      const avatarUrl = publicStorageUrl("avatars", p.avatar_path) || "logo.svg";
+      const fullUrl = publicStorageUrl("full-body-photos", p.full_photo_path);
       const isEscort = ESCORT_ROLES.has(p.role);
 
       box.innerHTML = `
-        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;">
-          ${avatar ? `<img src="${escapeHtml(avatar)}" alt="Avatar" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--blue-bright);" />` : ""}
-          <div style="text-align:left;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+          <div style="text-align:center;">
+            <img id="myAvatarPreview" src="${escapeHtml(avatarUrl)}" alt="Photo de profil"
+              style="width:128px;height:128px;border-radius:50%;object-fit:cover;border:3px solid var(--blue-bright);box-shadow:var(--glow);background:var(--surface-2);" />
+            <div class="muted" style="margin-top:6px;">Photo de profil actuelle</div>
+          </div>
+
+          <div style="text-align:left;width:100%;max-width:440px;">
             <div><strong>Pseudo :</strong> ${escapeHtml(p.display_name ?? "—")}</div>
             <div><strong>E-mail :</strong> ${escapeHtml(p.email || currentUser.email)}</div>
             <div><strong>Ville :</strong> ${escapeHtml(p.city ?? "—")}</div>
@@ -858,15 +863,31 @@
           <div id="avatarStatus" class="notice hidden"></div>
         </form>
 
-        ${isEscort && full ? `<div style="margin-top:16px;"><strong>Photo complète :</strong><br /><img src="${escapeHtml(full)}" style="max-width:340px;width:100%;max-height:70vh;object-fit:contain;background:var(--surface);border-radius:12px;border:2px solid var(--blue-bright);margin-top:6px;" /></div>` : ""}
+        ${isEscort ? `
+          <div style="margin-top:18px;text-align:center;">
+            <strong>Photo complète</strong><br />
+            ${fullUrl
+              ? `<img id="myFullPreview" src="${escapeHtml(fullUrl)}" alt="Photo complète" style="max-width:340px;width:100%;max-height:70vh;object-fit:contain;background:var(--surface);border-radius:12px;border:2px solid var(--blue-bright);margin-top:8px;" />`
+              : `<div class="card-placeholder" style="max-width:340px;margin:8px auto 0;height:200px;">Aucune photo complète</div>`
+            }
+          </div>
+        ` : ""}
       `;
+
+      const avatarInput = document.getElementById("newAvatarFile");
+      avatarInput.addEventListener("change", () => {
+        const file = avatarInput.files?.[0];
+        if (!file) return;
+        const preview = document.getElementById("myAvatarPreview");
+        if (preview) preview.src = URL.createObjectURL(file);
+      });
 
       const form = document.getElementById("changeAvatarForm");
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const st = document.getElementById("avatarStatus");
         const btn = document.getElementById("saveAvatarBtn");
-        const avatarFile = document.getElementById("newAvatarFile").files?.[0];
+        const avatarFile = avatarInput.files?.[0];
         const fullFile = document.getElementById("newFullPhotoFile")?.files?.[0] || null;
 
         if (!avatarFile) return setNotice(st, "Sélectionnez une image.", "err");
