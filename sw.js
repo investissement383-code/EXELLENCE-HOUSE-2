@@ -1,4 +1,4 @@
-const CACHE_NAME = "excellence-house-v5";
+const CACHE_NAME = "excellence-house-v8";
 
 const STATIC_ASSETS = [
   "./",
@@ -34,10 +34,10 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  // Ne jamais mettre en cache les requêtes cross-origin (Supabase Auth, REST, Storage, CDN)
+  // Ne jamais mettre en cache les requêtes cross-origin (Supabase, Brevo/API, CDN)
   if (url.origin !== self.location.origin) return;
 
-  // Navigation / HTML : réseau d'abord pour éviter les vieilles versions sur mobile
+  // Navigation / HTML : réseau d'abord pour récupérer rapidement les mises à jour Netlify
   if (request.mode === "navigate" || url.pathname.endsWith(".html")) {
     event.respondWith(
       fetch(request)
