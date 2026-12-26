@@ -1,4 +1,4 @@
-const CACHE_NAME = "excellence-house-v8";
+const CACHE_NAME = "excellence-house-v9";
 
 const STATIC_ASSETS = [
   "./",
