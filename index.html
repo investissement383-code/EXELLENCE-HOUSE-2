@@ -66,7 +66,7 @@
       height: 48px;
       border-radius: 14px;
       border: 2px solid var(--blue-bright);
-      background: var(--surface-2);
+      background: #ffffff;
       box-shadow: var(--glow);
       display: inline-flex;
       align-items: center;
@@ -79,6 +79,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      padding: 2px;
     }
 
     .brand-title {
@@ -408,7 +409,7 @@
     <header>
       <div id="brandTrigger" class="brand-wrap" title="EXCELLENCE HOUSE">
         <span class="brand-logo" aria-hidden="true">
-          <img src="logo.svg" alt="Logo EXCELLENCE HOUSE" />
+          <img id="headerBrandLogo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%20width%3D%27512%27%20height%3D%27512%27%20role%3D%27img%27%20aria-label%3D%27EXCELLENCE%20HOUSE%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%2366E000%27%20stroke-width%3D%2726%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20d%3D%27M256%20392%20C145%20315%2056%20238%2056%20146%20C56%2092%2098%2056%20148%2056%20C192%2056%20230%2082%20256%20122%20C282%2082%20320%2056%20364%2056%20C414%2056%20456%2092%20456%20146%20C456%20178%20442%20208%20420%20235%27/%3E%3Cg%20fill%3D%27%231A1A1A%27%3E%3Crect%20x%3D%27116%27%20y%3D%27156%27%20width%3D%2728%27%20height%3D%2772%27%20rx%3D%276%27%20transform%3D%27rotate%2818%20130%20192%29%27/%3E%3Crect%20x%3D%27368%27%20y%3D%27156%27%20width%3D%2728%27%20height%3D%2772%27%20rx%3D%276%27%20transform%3D%27rotate%28-18%20382%20192%27%27/%3E%3Cpath%20d%3D%27M154%20176%20Q190%20148%20232%20174%20L274%20206%20Q292%20220%20274%20236%20Q256%20250%20238%20234%20L204%20208%20L174%20234%20Z%27/%3E%3Cpath%20d%3D%27M358%20176%20L300%20226%20Q282%20242%20264%20226%20L236%20202%20L256%20184%20L282%20204%20L334%20162%20Z%27/%3E%3Crect%20x%3D%27184%27%20y%3D%27226%27%20width%3D%2724%27%20height%3D%2754%27%20rx%3D%2712%27%20transform%3D%27rotate%28-35%20196%20253%29%27/%3E%3Crect%20x%3D%27216%27%20y%3D%27236%27%20width%3D%2724%27%20height%3D%2758%27%20rx%3D%2712%27%20transform%3D%27rotate%28-35%20228%20265%27%27/%3E%3Crect%20x%3D%27248%27%20y%3D%27242%27%20width%3D%2724%27%20height%3D%2754%27%20rx%3D%2712%27%20transform%3D%27rotate%28-35%20260%20270%27%27/%3E%3Crect%20x%3D%27278%27%20y%3D%27236%27%20width%3D%2722%27%20height%3D%2746%27%20rx%3D%2711%27%20transform%3D%27rotate%28-35%20289%20259%27%27/%3E%3C/g%3E%3Ctext%20x%3D%27256%27%20y%3D%27424%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2740%27%20font-weight%3D%27800%27%20fill%3D%27%231A1A1A%27%20letter-spacing%3D%273%27%3EEXCELLENCE%3C/text%3E%3Ctext%20x%3D%27256%27%20y%3D%27476%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20font-size%3D%2746%27%20font-weight%3D%27900%27%20fill%3D%27%231A1A1A%27%20letter-spacing%3D%2710%27%3EHOUSE%3C/text%3E%3C/svg%3E" alt="Logo EXCELLENCE HOUSE" />
         </span>
         <div>
           <div class="brand-title">EXCELLENCE<br />HOUSE</div>
@@ -444,7 +445,7 @@
         <div id="heroLocationBadge" class="hero-pill">Bénin • Département du Borgou • Commune de Parakou</div>
         <h1 class="hero-title">L'expérience <span>EXCELLENCE HOUSE</span> à <span id="heroCityName">Parakou</span></h1>
         <p class="hero-desc">
-          Réservez vos appartements meublés, tables de boissons, massages et accédez aux profils Escortes &amp; Bizzi Girls avec mise en relation directe avec l'administrateur (frais de mise en contact : 1 000 FCFA).
+          Réservez vos APPARTEMENTS MEUBLÉS, TABLES DE BOISSONS, MASSAGES et accédez aux profils ESCORTE GIRLS &amp; HOMMES &amp; BIZZI GIRLS avec mise en relation directe avec l'administrateur (frais de mise en contact : 1 000 FCFA).
         </p>
         <div class="hero-actions">
           <div class="hero-row-2">
@@ -480,12 +481,12 @@
           <div class="field">
             <label>Service</label>
             <select id="bookingService" required>
-              <option value="Appartement meublé">Appartement meublé</option>
-              <option value="Table de boissons">Table de boissons</option>
-              <option value="Massage">Massage</option>
-              <option value="Escorte Girl">Escorte Girl</option>
-              <option value="Escorte Homme">Escorte Homme</option>
-              <option value="Bizzi Girl">Bizzi Girl</option>
+              <option value="APPARTEMENTS MEUBLÉS">APPARTEMENTS MEUBLÉS</option>
+              <option value="TABLES DE BOISSONS">TABLES DE BOISSONS</option>
+              <option value="MASSAGES">MASSAGES</option>
+              <option value="ESCORTE GIRLS">ESCORTE GIRLS</option>
+              <option value="ESCORTE HOMMES">ESCORTE HOMMES</option>
+              <option value="BIZZI GIRLS">BIZZI GIRLS</option>
             </select>
           </div>
           <div class="field"><label>Date</label><input id="bookingDate" type="date" required /></div>
@@ -572,10 +573,10 @@
           <div class="field">
             <label>Rôle</label>
             <select id="signupRole">
-              <option value="client">Client</option>
-              <option value="escorte_fille">Escorte Girl</option>
-              <option value="bizzi_girl">Bizzi Girl</option>
-              <option value="escorte_homme">Escorte Homme</option>
+              <option value="client">CLIENT</option>
+              <option value="escorte_fille">ESCORTE GIRLS</option>
+              <option value="bizzi_girl">BIZZI GIRLS</option>
+              <option value="escorte_homme">ESCORTE HOMMES</option>
             </select>
           </div>
           <div class="field">
@@ -586,7 +587,7 @@
             </div>
           </div>
           <div class="field"><label>Photo de profil (obligatoire)</label><input id="signupAvatar" type="file" accept="image/*" required /></div>
-          <div class="field"><label>Photo complète (obligatoire pour Escorte &amp; Bizzi Girl)</label><input id="signupFullPhoto" type="file" accept="image/*" /></div>
+          <div class="field"><label>Photo complète (obligatoire pour ESCORTE GIRLS &amp; HOMMES &amp; BIZZI GIRLS)</label><input id="signupFullPhoto" type="file" accept="image/*" /></div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Créer mon compte</button>
           <div id="signupStatus" class="notice hidden"></div>
         </form>
@@ -615,13 +616,13 @@
         <p class="muted" style="text-align:center;">Dernière mise à jour : décembre 2026 • <strong>EXCELLENCE HOUSE</strong> — Bénin, département du Borgou, commune de Parakou.</p>
 
         <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 1 — Objet et périmètre</h3>
-        <p class="muted">EXCELLENCE HOUSE est une plateforme web/PWA de mise en relation et de gestion de demandes pour des prestations de résidence, salon, conciergerie (appartements meublés, tables de boissons, massages) et profils inscrits (Escorte Girl, Bizzi Girl, Escorte Homme).</p>
+        <p class="muted">EXCELLENCE HOUSE est une plateforme web/PWA de mise en relation et de gestion de demandes pour des prestations de résidence, salon, conciergerie (APPARTEMENTS MEUBLÉS, TABLES DE BOISSONS, MASSAGES) et profils inscrits (ESCORTE GIRLS, BIZZI GIRLS, ESCORTE HOMMES).</p>
 
         <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 2 — Accès et majorité légale (18+)</h3>
         <p class="muted">L'inscription et l'utilisation du service sont strictement réservées aux personnes majeures (18 ans et plus). Toute fausse déclaration d'âge entraîne la suspension immédiate du compte.</p>
 
         <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 3 — Comptes, rôles et vérification</h3>
-        <p class="muted">Chaque membre renseigne un pseudo, une ville, un rôle et des médias conformes (photo de profil obligatoire ; photo complète requise pour les rôles Escorte &amp; Bizzi Girl). Les comptes démarrent en statut <code>pending</code> jusqu'à vérification par l'administration.</p>
+        <p class="muted">Chaque membre renseigne un pseudo, une ville, un rôle et des médias conformes (photo de profil obligatoire ; photo complète requise pour les rôles ESCORTE GIRLS, ESCORTE HOMMES &amp; BIZZI GIRLS). Les comptes démarrent en statut <code>pending</code> jusqu'à vérification par l'administration.</p>
 
         <h3 style="color:var(--blue-bright);margin:16px 0 6px;">Article 4 — Réservations et coordination WhatsApp</h3>
         <p class="muted">Les demandes enregistrées dans <code>bookings</code> sont transmises à l'administration via WhatsApp (<code>+229 01 66 43 45 49</code>). La disponibilité finale, les tarifs et les modalités d'accueil restent soumis à confirmation administrative.</p>
@@ -681,6 +682,7 @@
     const ADMIN_WHATSAPP = "2290166434549";
     const CONTACT_FEE_FCFA = 1000;
     const ADMIN_URL = "admin.html";
+    const BRAND_LOGO_DATA_URI = document.getElementById("headerBrandLogo")?.src || "logo.svg";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const BENIN_CITIES = [
@@ -690,11 +692,11 @@
     ];
 
     const SERVICES_LIST = [
-      { title: "Appartements meublés", desc: "Séjours confortables et sécurisés." },
-      { title: "Tables de boissons", desc: "Réservation VIP pour soirées et événements." },
-      { title: "Massages", desc: "Détente et soins sur rendez-vous." },
-      { title: "Escorte Girls & Hommes", desc: "Accompagnement discret sur réservation." },
-      { title: "Bizzi Girls", desc: "Profils dédiés avec mise en relation encadrée." }
+      { title: "APPARTEMENTS MEUBLÉS", desc: "Séjours confortables et sécurisés." },
+      { title: "TABLES DE BOISSONS", desc: "Réservation VIP pour soirées et événements." },
+      { title: "MASSAGES", desc: "Détente et soins sur rendez-vous." },
+      { title: "ESCORTE GIRLS & HOMMES", desc: "Accompagnement discret sur réservation." },
+      { title: "BIZZI GIRLS", desc: "Profils dédiés avec mise en relation encadrée." }
     ];
 
     const ESCORT_ROLES = new Set(["escorte_fille", "bizzi_girl", "escorte_homme"]);
@@ -1014,7 +1016,7 @@
         avatar_path: "",
         full_photo_path: ""
       };
-      const avatarUrl = publicStorageUrl("avatars", p.avatar_path) || "logo.svg";
+      const avatarUrl = publicStorageUrl("avatars", p.avatar_path) || BRAND_LOGO_DATA_URI;
       const fullUrl = publicStorageUrl("full-body-photos", p.full_photo_path);
       const isEscort = ESCORT_ROLES.has(p.role);
 
@@ -1161,7 +1163,7 @@
       const avatarFile = document.getElementById("signupAvatar").files?.[0];
       const fullFile = document.getElementById("signupFullPhoto").files?.[0];
       if (!avatarFile) return setNotice(st, "Photo de profil obligatoire.", "err");
-      if (ESCORT_ROLES.has(role) && !fullFile) return setNotice(st, "Photo complète obligatoire pour Escorte et Bizzi Girl.", "err");
+      if (ESCORT_ROLES.has(role) && !fullFile) return setNotice(st, "Photo complète obligatoire pour ESCORTE GIRLS, ESCORTE HOMMES et BIZZI GIRLS.", "err");
 
       const email = document.getElementById("signupEmail").value.trim();
       const pseudo = document.getElementById("signupPseudo").value.trim();
