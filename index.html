@@ -37,6 +37,20 @@
       padding: 12px 14px 48px;
     }
 
+    .top-install-banner {
+      margin-bottom: 10px;
+    }
+
+    .top-install-btn {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 14px;
+    }
+
     header {
       display: flex;
       align-items: center;
@@ -98,17 +112,19 @@
     }
 
     .header-right {
+      flex: 1;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
       min-width: 0;
-      max-width: 58%;
+      max-width: none;
     }
 
     .city-select {
-      min-width: 112px;
+      margin-left: auto;
+      min-width: 132px;
       max-width: 100%;
       padding: 8px 10px;
       border-radius: 12px;
@@ -397,15 +413,22 @@
     @media (max-width: 540px) {
       .nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .brand-title { font-size: 14px; }
-      .header-right { max-width: 62%; gap: 4px; }
-      .city-select { min-width: 92px; padding: 6px 8px; font-size: 12px; }
+      .header-right { max-width: none; gap: 6px; }
+      .city-select { min-width: 112px; padding: 6px 8px; font-size: 12px; }
       .btn-sm { padding: 6px 8px; font-size: 11px; }
       #authBadge { max-width: 110px; font-size: 11px; }
+      .top-install-btn { font-size: 14px; padding: 13px 14px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <div id="topInstallBanner" class="top-install-banner">
+      <button type="button" id="topInstallBtn" class="btn btn-primary top-install-btn">
+        INSTALLER L'APPLICATION
+      </button>
+    </div>
+
     <header>
       <div id="brandTrigger" class="brand-wrap" title="EXCELLENCE HOUSE">
         <span class="brand-logo" aria-hidden="true">
@@ -433,7 +456,7 @@
 
       <div class="header-right">
         <select id="headerCitySelect" class="city-select" aria-label="Choisir la ville"></select>
-        <button type="button" id="installAppBtn" class="btn btn-primary btn-sm hidden">Installer</button>
+        <button type="button" id="installAppBtn" class="btn btn-primary btn-sm hidden">INSTALLER</button>
         <span id="authBadge" class="muted">Invité</span>
         <button type="button" id="headerLogoutBtn" class="btn btn-danger btn-sm hidden">Déconnexion</button>
       </div>
@@ -472,7 +495,7 @@
           </div>
           <button type="button" class="btn btn-primary btn-wide" data-tab="auth" data-auth-mode="signup">Créer un compte</button>
           <a class="btn btn-wide" target="_blank" rel="noopener noreferrer" href="https://wa.me/2290166434549">WhatsApp (0166434549)</a>
-          <button type="button" class="btn btn-wide" id="homeInstallHint">Installer l'application</button>
+          <button type="button" class="btn btn-wide" id="homeInstallHint">INSTALLER L'APPLICATION</button>
         </div>
       </div>
 
@@ -865,19 +888,28 @@
     });
 
     function refreshInstallUi() {
+      const banner = document.getElementById("topInstallBanner");
+      const topBtn = document.getElementById("topInstallBtn");
       const btn = document.getElementById("installAppBtn");
       const homeBtn = document.getElementById("homeInstallHint");
+
       if (isStandalone) {
+        banner?.classList.add("hidden");
         btn?.classList.add("hidden");
-        if (homeBtn) homeBtn.textContent = "Application déjà installée";
+        if (homeBtn) homeBtn.textContent = "APPLICATION DÉJÀ INSTALLÉE";
         return;
+      }
+
+      banner?.classList.remove("hidden");
+      if (topBtn) {
+        topBtn.textContent = isIosSafari ? "INSTALLER L'APPLICATION (IPHONE)" : "INSTALLER L'APPLICATION";
       }
       if (deferredPrompt) {
         btn?.classList.remove("hidden");
-        if (homeBtn) homeBtn.textContent = "Installer l'application";
+        if (homeBtn) homeBtn.textContent = "INSTALLER L'APPLICATION";
       } else if (isIosSafari) {
         btn?.classList.remove("hidden");
-        if (homeBtn) homeBtn.textContent = "Installer sur iPhone";
+        if (homeBtn) homeBtn.textContent = "INSTALLER SUR IPHONE";
       }
     }
 
@@ -895,7 +927,7 @@
 
     function openInstallGuideModal() {
       document.getElementById("modalBody").innerHTML = `
-        <h3 style="margin:0 0 8px;color:var(--blue-bright);">Installer EXCELLENCE HOUSE</h3>
+        <h3 style="margin:0 0 8px;color:var(--blue-bright);">INSTALLER EXCELLENCE HOUSE</h3>
         <p class="muted"><strong>Android / Chrome :</strong> ouvrez le menu ⋮ puis <em>Installer l'application</em> (si le prompt direct n'apparaît pas, vérifiez que <code>manifest.json</code> et <code>sw.js</code> renvoient 200 avec icônes PNG 192×192 et 512×512).</p>
         <p class="muted"><strong>iPhone / Safari :</strong> appuyez sur <em>Partager</em> puis <em>Sur l'écran d'accueil</em>.</p>
       `;
@@ -926,6 +958,7 @@
       openInstallGuideModal();
     }
 
+    document.getElementById("topInstallBtn")?.addEventListener("click", triggerInstall);
     document.getElementById("installAppBtn").addEventListener("click", triggerInstall);
     document.getElementById("homeInstallHint").addEventListener("click", triggerInstall);
     refreshInstallUi();
